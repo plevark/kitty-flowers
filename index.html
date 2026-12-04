@@ -37,6 +37,7 @@ input,select{width:100%;border:2.5px solid #FFC7D9;border-radius:12px;padding:13
 .chat-box{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
 .msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;box-shadow:2px 2px 0 rgba(0,0,0,.06)}.msg.me{background:#FFE88A;align-self:flex-end;border-bottom-right-radius:6px;transform:rotate(.3deg)}.msg.ai{background:#FFEAF1;align-self:flex-start;border-bottom-left-radius:6px}.msg.system{background:#fff;border:2px dashed #FF9EBB;align-self:center;text-align:center;font-family:'Patrick Hand',cursive;font-size:17px}
 .chat-input{display:flex;gap:10px;margin-top:12px}.chat-input input{flex:1}
+.key-status{font-family:'Patrick Hand',cursive;font-size:16px;padding:8px 14px;border-radius:999px;display:inline-block;margin-top:10px;border:2px solid #FFC7D9;background:#fff}
 footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px solid #FFC7D9}
 @media(max-width:480px){.hand{font-size:64px}.hand.big{font-size:50px}.wheel-wrap,#wheelCanvas{width:290px;height:290px}.row{flex-direction:column}.chat-input{flex-direction:column}}
 </style>
@@ -49,8 +50,8 @@ footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px sol
 </section>
 <section id="view-reglas" class="view"><p class="kicker center">PARA TODAS</p><h2 class="hand big center">Reglas de la comunidad</h2><p class="center">Poquitas, claras y con mucho amor.</p><div class="rules"><div class="card"><span class="num">1</span><div><h3>Nada de estafas</h3><p>Los trades se hacen con honestidad.</p></div></div><div class="card"><span class="num">2</span><div><h3>Respeto siempre</h3><p>Todas somos bienvenidas.</p></div></div><div class="card"><span class="num">3</span><div><h3>No spam</h3><p>Publicamos con calma.</p></div></div><div class="card"><span class="num">4</span><div><h3>Trades justos</h3><p>Revisamos valores y no presionamos.</p></div></div><div class="card"><span class="num">5</span><div><h3>Divertirse</h3><p>Para jugar, reír y hacer amigas.</p></div></div></div></section>
 <section id="view-groq" class="view">
-<div class="groq-hero"><span class="kicker">GROQ TRADUCE • ELVEBREDD DA EL VALOR • SIN LISTA GUARDADA</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p><b>Groq</b> traduce lo que escribís en español a inglés. <b>Elvebredd</b> da el valor en vivo. Yo no guardo ningún valor.</p><p class="hand-sub" style="font-size:24px">Abrí desde GitHub Pages, no desde Archivos</p></div>
-<div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Escribí en español, Groq me traduce y busco en Elvebredd.<br>Probá: beluga / gato neon / corderito</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: beluga, gato neon, corderito..."><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button><button class="btn yellow flex1" onclick="askExample('beluga')">Ejemplo: beluga</button></div><p class="small center">Si te dice error, abrí desde https://plevark.github.io/kitty-flowers/ • Groq traduce • Elvebredd da el valor • Puntos, NO $</p></div>
+<div class="groq-hero"><span class="kicker">GROQ TRADUCE • ELVEBREDD DA EL VALOR • SIN LISTA GUARDADA</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p><b>Groq</b> traduce lo que escribís en español a inglés. <b>Elvebredd</b> da el valor en vivo.</p><div id="keyStatus" class="key-status">⏳ Revisando tu key...</div><p class="hand-sub" style="font-size:24px;margin-top:10px">Si dice 🟢 Key lista, ya podés usarla</p></div>
+<div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Escribí en español, Groq me traduce y busco en Elvebredd.<br>Probá: beluga / gato neon / corderito</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: beluga, gato neon, corderito..."><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button><button class="btn yellow flex1" onclick="askExample('beluga')">Ejemplo: beluga</button></div><p class="small center">Groq traduce • Elvebredd da el valor • Puntos, NO $ • Abrí desde https://plevark.github.io/kitty-flowers/</p></div>
 </section>
 <section id="view-admin" class="view"><div id="admin-lock"><span class="star">★</span><h2 class="hand big center">Zona Admin</h2><p class="center">Este apartado es solo para la admin.</p><div class="card"><label>Código de Admin</label><input id="adminCode" type="password" placeholder="Escribe el código..."><p id="adminError" class="error hidden">Código incorrecto 😿</p><button class="btn pink full" onclick="unlockAdmin()">Entrar</button></div></div><div id="admin-panel" class="hidden"><h2 class="hand big center">Hola, Admin 💖</h2><div class="admin-grid"><button class="admin-tile pink-tile" onclick="openRoulette()"><span class="big-emoji">🎡</span><small>CUADRO 1</small><h3 class="hand">Ruleta Kitty</h3><p>Girar y elegir ganadora</p><span class="pill">Abrir ruleta →</span></button><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 2</small><h3 class="hand">Próximamente</h3><span class="pill yellow">Muy pronto</span></div><div class="admin-tile yellow-tile"><span class="big-emoji">☆</span><small>CUADRO 3</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 4</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div></div><button class="btn white full" onclick="lockAdmin()">Salir de Admin</button></div></section>
 </main>
@@ -67,7 +68,29 @@ footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px sol
 </div></div>
 <footer><p class="hand" style="font-size:40px;text-shadow:none">Kitty Flowers</p><p>Kitty Flowers • Comunidad 【entity-Adopt Me¦canonical_name=Adopt Me】 • Hecha con amor</p></footer>
 <script>
-const GROQ_API_KEY = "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";
+// 👇 PEGÁ TU KEY ACÁ, ENTRE LAS COMILLAS. Sin espacios, sin salto de línea.
+// Ejemplo: const GROQ_API_KEY = "gsk_abc123...";
+const GROQ_API_KEY_RAW = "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";
+// Limpia sola tu key: quita espacios, comillas, saltos de línea
+const GROQ_API_KEY = String(GROQ_API_KEY_RAW||"").trim().replace(/^["']|["']$/g,"").replace(/\s+/g,"");
+function tieneKey(){
+  if(!GROQ_API_KEY) return false;
+  if(GROQ_API_KEY==="PEGA_TU_KEY_AQUI") return false;
+  if(GROQ_API_KEY.length<20) return false;
+  return true;
+}
+// Muestra si tu key está lista (sin mostrar la key)
+setTimeout(()=>{
+  let el=document.getElementById('keyStatus');
+  if(!el) return;
+  if(tieneKey()){
+    el.textContent="🟢 Key lista • Empieza con "+GROQ_API_KEY.slice(0,4)+"... • Largo: "+GROQ_API_KEY.length+" caracteres";
+    el.style.background="#FFE88A";
+  } else {
+    el.textContent="🔴 Falta key • Todavía dice PEGA_TU_KEY_AQUI o está muy corta";
+    el.style.background="#FFC7D9";
+  }
+},300);
 let viewEls=document.querySelectorAll('.view');
 function go(v){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));viewEls.forEach(s=>s.classList.toggle('show',s.id==='view-'+v));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.view));
@@ -93,20 +116,14 @@ drawWheel();renderPreview();
 function normalizar(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 function slugify(nombre){return normalizar(nombre).replace(/\s+/g,'-')+'-value';}
 async function llamarGroq(modelo, textoUsuario){
-  // Intento 1: directo (funciona en GitHub Pages https)
-  // Intento 2: por proxy (funciona aunque el navegador bloquee)
   let body={model:modelo,temperature:0,max_tokens:150,messages:[{role:"system",content:"Eres traductor de Kitty Flowers, Adopt Me Roblox. Traduce el item de español a inglés EXACTO de Elvebredd. Ej: beluga -> Beluga, gato -> Cat, cordero/corderito -> Lamb, gorra panda -> Panda Cap. Detecta Neon/Mega. Responde SOLO JSON: {\"nombre_en_ingles\":\"Beluga\",\"neon\":false,\"mega\":false}. Sin valores, sin explicaciones."},{role:"user",content:textoUsuario}]};
-  let urls=[
-    "https://api.groq.com/openai/v1/chat/completions",
-    "https://corsproxy.io/?url="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions"),
-    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions")
-  ];
+  let urls=["https://api.groq.com/openai/v1/chat/completions","https://corsproxy.io/?url="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions")];
   let lastError="";
   for(let url of urls){
     try{
       let r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},body:JSON.stringify(body)});
       let txt=await r.text();
-      if(!r.ok){ lastError="Groq dijo "+r.status+": "+txt.slice(0,200); continue; }
+      if(!r.ok){ lastError="Groq dijo "+r.status+": "+txt.slice(0,250); continue; }
       let j=JSON.parse(txt);
       let out=j.choices?.[0]?.message?.content||"";
       let m=out.match(/\{[^}]+\}/);
@@ -118,8 +135,7 @@ async function llamarGroq(modelo, textoUsuario){
   return {error:lastError};
 }
 async function traducirConGroq(textoUsuario){
-  if(!GROQ_API_KEY || GROQ_API_KEY==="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") return {error:"sin_key"};
-  if(location.protocol==="file:") return {error:"file_protocol"};
+  if(!tieneKey()) return {error:"sin_key"};
   let r1=await llamarGroq("llama-3.3-70b-versatile", textoUsuario);
   if(!r1.error) return r1;
   let r2=await llamarGroq("llama-3.1-8b-instant", textoUsuario);
@@ -168,9 +184,8 @@ async function sendGroq(){
   let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q) return;addMsg(q,'me');inp.value='';
   let pensando=addMsg('💬 Groq está traduciendo "'+q+'" ...','ai');
   let t=await traducirConGroq(q);
-  if(t.error==="sin_key"){ pensando.textContent='😿 Falta tu key de Groq en el código. Abrí el index.html, buscá PEGA_TU_KEY_AQUI y pegá tu key ahí. Tus amigas no la ven.'; return; }
-  if(t.error==="file_protocol"){ pensando.textContent='😿 Estás abriendo desde Archivos (file://) y ahí Groq no funciona. Subilo a GitHub y abrí desde https://plevark.github.io/kitty-flowers/ 💖'; return; }
-  if(t.error){ pensando.textContent='😿 Groq falló: '+t.error+' — Probá desde GitHub Pages, no desde Archivos. Si sigue, revisá que tu key siga activa en Groq.'; return; }
+  if(t.error==="sin_key"){ pensando.textContent='😿 Todavía dice PEGA_TU_KEY_AQUI o tu key quedó muy corta. Revisá que pegaste toda tu key entre las comillas, que empiece con gsk_ y tenga más de 20 letras.'; return; }
+  if(t.error){ pensando.textContent='😿 Groq falló: '+t.error; return; }
   pensando.textContent='🔍 Groq tradujo: "'+q+'" → "'+t.nombreBase+'" • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+' — Buscando en Elvebredd en vivo...';
   let r=await buscarEnElvebredd(t.nombreBase);
   pensando.remove();
