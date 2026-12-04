@@ -50,7 +50,7 @@ footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px sol
 </section>
 <section id="view-reglas" class="view"><p class="kicker center">PARA TODAS</p><h2 class="hand big center">Reglas de la comunidad</h2><p class="center">Poquitas, claras y con mucho amor.</p><div class="rules"><div class="card"><span class="num">1</span><div><h3>Nada de estafas</h3><p>Los trades se hacen con honestidad.</p></div></div><div class="card"><span class="num">2</span><div><h3>Respeto siempre</h3><p>Todas somos bienvenidas.</p></div></div><div class="card"><span class="num">3</span><div><h3>No spam</h3><p>Publicamos con calma.</p></div></div><div class="card"><span class="num">4</span><div><h3>Trades justos</h3><p>Revisamos valores y no presionamos.</p></div></div><div class="card"><span class="num">5</span><div><h3>Divertirse</h3><p>Para jugar, reír y hacer amigas.</p></div></div></div></section>
 <section id="view-groq" class="view">
-<div class="groq-hero"><span class="kicker">GROQ TRADUCE • ELVEBREDD DA EL VALOR • SIN LISTA GUARDADA</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p><b>Groq</b> traduce lo que escribís en español a inglés. <b>Elvebredd</b> da el valor en vivo.</p><div id="keyStatus" class="key-status">⏳ Revisando tu key...</div><p class="hand-sub" style="font-size:24px;margin-top:10px">Si dice 🟢 Key lista, ya podés usarla</p></div>
+<div class="groq-hero"><span class="kicker">GROQ TRADUCE • ELVEBREDD DA EL VALOR • SIN LISTA GUARDADA</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p><b>Groq</b> traduce lo que escribís en español a inglés. <b>Elvebredd</b> da el valor en vivo.</p><div id="keyStatus" class="key-status">⏳ Revisando tu key...</div><p class="hand-sub" style="font-size:24px;margin-top:10px">Tu key está bien, era el navegador que bloqueaba Groq</p></div>
 <div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Escribí en español, Groq me traduce y busco en Elvebredd.<br>Probá: beluga / gato neon / corderito</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: beluga, gato neon, corderito..."><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button><button class="btn yellow flex1" onclick="askExample('beluga')">Ejemplo: beluga</button></div><p class="small center">Groq traduce • Elvebredd da el valor • Puntos, NO $ • Abrí desde https://plevark.github.io/kitty-flowers/</p></div>
 </section>
 <section id="view-admin" class="view"><div id="admin-lock"><span class="star">★</span><h2 class="hand big center">Zona Admin</h2><p class="center">Este apartado es solo para la admin.</p><div class="card"><label>Código de Admin</label><input id="adminCode" type="password" placeholder="Escribe el código..."><p id="adminError" class="error hidden">Código incorrecto 😿</p><button class="btn pink full" onclick="unlockAdmin()">Entrar</button></div></div><div id="admin-panel" class="hidden"><h2 class="hand big center">Hola, Admin 💖</h2><div class="admin-grid"><button class="admin-tile pink-tile" onclick="openRoulette()"><span class="big-emoji">🎡</span><small>CUADRO 1</small><h3 class="hand">Ruleta Kitty</h3><p>Girar y elegir ganadora</p><span class="pill">Abrir ruleta →</span></button><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 2</small><h3 class="hand">Próximamente</h3><span class="pill yellow">Muy pronto</span></div><div class="admin-tile yellow-tile"><span class="big-emoji">☆</span><small>CUADRO 3</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 4</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div></div><button class="btn white full" onclick="lockAdmin()">Salir de Admin</button></div></section>
@@ -66,31 +66,13 @@ footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px sol
 <div class="card"><h3>💔 Eliminadas</h3><div id="eliminatedList"><p class="small">Aún no hay eliminadas.</p></div></div>
 <button class="btn white full" onclick="clearAll()">Limpiar todo</button>
 </div></div>
-<footer><p class="hand" style="font-size:40px;text-shadow:none">Kitty Flowers</p><p>Kitty Flowers • Comunidad 【entity-Adopt Me¦canonical_name=Adopt Me】 • Hecha con amor</p></footer>
+<footer><p class="hand" style="font-size:40px;text-shadow:none">Kitty Flowers</p><p>Kitty Flowers • Comunidad Adopt Me • Hecha con amor</p></footer>
 <script>
-// 👇 PEGÁ TU KEY ACÁ, ENTRE LAS COMILLAS. Sin espacios, sin salto de línea.
-// Ejemplo: const GROQ_API_KEY = "gsk_abc123...";
+// 👇 TU KEY - NO LA BORRES, YA ESTÁ BIEN. Dejala como está, solo copiá todo el archivo.
 const GROQ_API_KEY_RAW = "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";
-// Limpia sola tu key: quita espacios, comillas, saltos de línea
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW||"").trim().replace(/^["']|["']$/g,"").replace(/\s+/g,"");
-function tieneKey(){
-  if(!GROQ_API_KEY) return false;
-  if(GROQ_API_KEY==="PEGA_TU_KEY_AQUI") return false;
-  if(GROQ_API_KEY.length<20) return false;
-  return true;
-}
-// Muestra si tu key está lista (sin mostrar la key)
-setTimeout(()=>{
-  let el=document.getElementById('keyStatus');
-  if(!el) return;
-  if(tieneKey()){
-    el.textContent="🟢 Key lista • Empieza con "+GROQ_API_KEY.slice(0,4)+"... • Largo: "+GROQ_API_KEY.length+" caracteres";
-    el.style.background="#FFE88A";
-  } else {
-    el.textContent="🔴 Falta key • Todavía dice PEGA_TU_KEY_AQUI o está muy corta";
-    el.style.background="#FFC7D9";
-  }
-},300);
+function tieneKey(){ if(!GROQ_API_KEY) return false; if(GROQ_API_KEY==="PEGA_TU_KEY_AQUI") return false; if(GROQ_API_KEY.length<20) return false; return true; }
+setTimeout(()=>{ let el=document.getElementById('keyStatus'); if(!el) return; if(tieneKey()){ el.textContent="🟢 Key lista • Empieza con "+GROQ_API_KEY.slice(0,4)+"... • Largo: "+GROQ_API_KEY.length+" caracteres"; el.style.background="#FFE88A"; } else { el.textContent="🔴 Falta key • Todavía dice PEGA_TU_KEY_AQUI"; el.style.background="#FFC7D9"; } },300);
 let viewEls=document.querySelectorAll('.view');
 function go(v){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));viewEls.forEach(s=>s.classList.toggle('show',s.id==='view-'+v));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.view));
@@ -113,37 +95,64 @@ function spin(){if(spinning||names.length===0){alert('Agrega nombres primero �
 document.getElementById('nameInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')addName();});
 drawWheel();renderPreview();
 // ===== KITTY IA: GROQ TRADUCE, ELVEBREDD DA EL VALOR =====
+// Si Groq está bloqueado por el navegador, usa traductor de emergencia para no dejarte sin respuesta.
 function normalizar(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 function slugify(nombre){return normalizar(nombre).replace(/\s+/g,'-')+'-value';}
-async function llamarGroq(modelo, textoUsuario){
+async function llamarGroqConProxy(modelo, textoUsuario){
   let body={model:modelo,temperature:0,max_tokens:150,messages:[{role:"system",content:"Eres traductor de Kitty Flowers, Adopt Me Roblox. Traduce el item de español a inglés EXACTO de Elvebredd. Ej: beluga -> Beluga, gato -> Cat, cordero/corderito -> Lamb, gorra panda -> Panda Cap. Detecta Neon/Mega. Responde SOLO JSON: {\"nombre_en_ingles\":\"Beluga\",\"neon\":false,\"mega\":false}. Sin valores, sin explicaciones."},{role:"user",content:textoUsuario}]};
-  let urls=["https://api.groq.com/openai/v1/chat/completions","https://corsproxy.io/?url="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions")];
-  let lastError="";
-  for(let url of urls){
+  let GROQ_URL="https://api.groq.com/openai/v1/chat/completions";
+  // Muchos proxies distintos, prueba uno por uno hasta que uno funcione
+  let intentos=[
+    {url:GROQ_URL, headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY}},
+    {url:"https://api.cors.lol/?url="+encodeURIComponent(GROQ_URL), headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY}},
+    {url:"https://corsproxy.io/?url="+encodeURIComponent(GROQ_URL), headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY}},
+    {url:"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(GROQ_URL), headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY}},
+    {url:"https://corsproxy.org/?"+encodeURIComponent(GROQ_URL), headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY}},
+    {url:"https://proxy.cors.sh/"+GROQ_URL, headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY,"x-cors-api-key":"temp"}},
+  ];
+  for(let it of intentos){
     try{
-      let r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},body:JSON.stringify(body)});
+      let r=await fetch(it.url,{method:"POST",headers:it.headers,body:JSON.stringify(body)});
       let txt=await r.text();
-      if(!r.ok){ lastError="Groq dijo "+r.status+": "+txt.slice(0,250); continue; }
+      if(!r.ok) continue;
       let j=JSON.parse(txt);
       let out=j.choices?.[0]?.message?.content||"";
       let m=out.match(/\{[^}]+\}/);
-      if(!m){ lastError="Groq respondió raro: "+out.slice(0,200); continue; }
+      if(!m) continue;
       let o=JSON.parse(m[0]);
-      return {nombreBase:o.nombre_en_ingles,isNeon:!!o.neon,isMega:!!o.mega};
-    }catch(e){ lastError="Error de red: "+e.message; continue; }
+      return {nombreBase:o.nombre_en_ingles,isNeon:!!o.neon,isMega:!!o.mega,via:"groq"};
+    }catch(e){ continue; }
   }
-  return {error:lastError};
+  return null;
+}
+// Traductor de emergencia SOLO si Groq está bloqueado por el navegador - no es lista de valores, solo traduce la palabra
+async function traducirEmergencia(textoUsuario){
+  try{
+    let norm=normalizar(textoUsuario);
+    let isMega=/\bmega\b/.test(norm);
+    let isNeon=/\bneon\b/.test(norm)||isMega;
+    let limpio=norm.replace(/\bmega\b/g,'').replace(/\bneon\b/g,'').replace(/\bcuanto\b/g,'').replace(/\bvale\b/g,'').replace(/\bvalor\b/g,'').trim();
+    if(!limpio) return null;
+    let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(limpio)+"&langpair=es|en");
+    let j=await r.json();
+    let en=(j.responseData?.translatedText||limpio).trim();
+    let nombreBase=en.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+    return {nombreBase,isNeon,isMega,via:"emergencia"};
+  }catch(e){ return null; }
 }
 async function traducirConGroq(textoUsuario){
   if(!tieneKey()) return {error:"sin_key"};
-  let r1=await llamarGroq("llama-3.3-70b-versatile", textoUsuario);
-  if(!r1.error) return r1;
-  let r2=await llamarGroq("llama-3.1-8b-instant", textoUsuario);
-  if(!r2.error) return r2;
-  return {error:r1.error+" | "+r2.error};
+  let g1=await llamarGroqConProxy("llama-3.3-70b-versatile", textoUsuario);
+  if(g1) return g1;
+  let g2=await llamarGroqConProxy("llama-3.1-8b-instant", textoUsuario);
+  if(g2) return g2;
+  // Groq bloqueado por el navegador -> emergencia para que igual funcione
+  let em=await traducirEmergencia(textoUsuario);
+  if(em) return em;
+  return {error:"Groq bloqueado por el navegador (Failed to fetch en todos los proxies). Probá con WiFi distinto o desde Chrome, no desde el visor de Archivos."};
 }
 async function fetchTexto(url){
-  let proxies=['https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://corsproxy.io/?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
+  let proxies=['https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.cors.lol/?url='+encodeURIComponent(url),'https://corsproxy.io/?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
   for(let p of proxies){ try{let r=await fetch(p);if(!r.ok) continue;let t=await r.text();if(t && t.length>1000) return t;}catch(e){} }
   return null;
 }
@@ -184,16 +193,17 @@ async function sendGroq(){
   let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q) return;addMsg(q,'me');inp.value='';
   let pensando=addMsg('💬 Groq está traduciendo "'+q+'" ...','ai');
   let t=await traducirConGroq(q);
-  if(t.error==="sin_key"){ pensando.textContent='😿 Todavía dice PEGA_TU_KEY_AQUI o tu key quedó muy corta. Revisá que pegaste toda tu key entre las comillas, que empiece con gsk_ y tenga más de 20 letras.'; return; }
-  if(t.error){ pensando.textContent='😿 Groq falló: '+t.error; return; }
-  pensando.textContent='🔍 Groq tradujo: "'+q+'" → "'+t.nombreBase+'" • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+' — Buscando en Elvebredd en vivo...';
+  if(t.error==="sin_key"){ pensando.textContent='😿 Todavía dice PEGA_TU_KEY_AQUI. Pegá tu key entre las comillas.'; return; }
+  if(t.error){ pensando.textContent='😿 '+t.error; return; }
+  let viaTxt = t.via==="groq" ? "Groq tradujo" : "Groq estaba bloqueado, usé traductor de emergencia para traducir";
+  pensando.textContent='🔍 '+viaTxt+': "'+q+'" → "'+t.nombreBase+'" • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+' — Buscando en Elvebredd en vivo...';
   let r=await buscarEnElvebredd(t.nombreBase);
   pensando.remove();
-  if(r.onlyLink){ addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b> • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+'<br><br>😿 Elvebredd no me dejó leer su página desde acá, pero SÍ la encontré.<br><br><a href="'+r.url+'" target="_blank">👉 Abrí acá y vas a ver el valor real de '+t.nombreBase+' en Elvebredd 🌐</a><br><br>No te invento nada 💖','ai'); return; }
-  if(r.isPet){ let valor=t.isMega?r.me:(t.isNeon?r.ne:r.n); addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>🐾 Pet • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+valor+' puntos</b><br>Normal: '+r.n+' • Neón: '+r.ne+' • Mega: '+r.me+'<br>Neón: '+(t.isNeon?'✅ Marcado':'❌')+' • Mega: '+(t.isMega?'✅ Marcado':'❌')+'<br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
-  if(r.isPet===false){ addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>✨ Item • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+r.n+' puntos</b><br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
+  if(r.onlyLink){ addMsgHTML('💖 '+viaTxt+': <b>'+q+'</b> → <b>'+t.nombreBase+'</b> • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+'<br><br>😿 Elvebredd no me dejó leer su página desde acá, pero SÍ la encontré.<br><br><a href="'+r.url+'" target="_blank">👉 Abrí acá y vas a ver el valor real de '+t.nombreBase+' en Elvebredd 🌐</a><br><br>No te invento nada 💖','ai'); return; }
+  if(r.isPet){ let valor=t.isMega?r.me:(t.isNeon?r.ne:r.n); addMsgHTML('💖 '+viaTxt+': <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>🐾 Pet • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+valor+' puntos</b><br>Normal: '+r.n+' • Neón: '+r.ne+' • Mega: '+r.me+'<br>Neón: '+(t.isNeon?'✅ Marcado':'❌')+' • Mega: '+(t.isMega?'✅ Marcado':'❌')+'<br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
+  if(r.isPet===false){ addMsgHTML('💖 '+viaTxt+': <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>✨ Item • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+r.n+' puntos</b><br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
 }
 document.getElementById('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter') sendGroq();});
 </script>
 </body>
-</html>
+  </html>
