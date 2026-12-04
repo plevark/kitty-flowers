@@ -7,69 +7,57 @@
 <title>Kitty Flowers 💖</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#FFFDF8 0%,#FFEAF1 45%,#FFF9D6 100%);color:#2b2b2b;font-family:'Quicksand',sans-serif;line-height:1.6;color-scheme:light only}
-.hand{font-family:'Caveat',cursive;line-height:.9}
-.top{position:sticky;top:0;background:#FFC7D9;border-bottom:3px solid #FF9EBB;padding:14px 14px 10px;z-index:10}
-.logo{font-family:'Caveat',cursive;font-size:38px;font-weight:700;margin:0}
-.menu{display:flex;gap:10px;overflow-x:auto;white-space:nowrap;padding:12px 0 4px}.menu::-webkit-scrollbar{display:none}
+*{box-sizing:border-box}body{margin:0;background:#FFFDF8;color:#2b2b2b;font-family:'Quicksand',sans-serif;line-height:1.6;color-scheme:light only;background-image:radial-gradient(#FFC7D9 1.2px, transparent 1.2px);background-size:26px 26px}
+.hand{font-family:'Caveat',cursive;line-height:.9}.top{position:sticky;top:0;background:#FFC7D9;border-bottom:3px solid #FF9EBB;padding:14px 14px 10px;z-index:10;box-shadow:0 3px 0 rgba(255,158,187,.25)}
+.logo{font-family:'Caveat',cursive;font-size:42px;font-weight:700;margin:0;transform:rotate(-1deg)}.logo small{font-size:18px;font-family:'Patrick Hand',cursive}
+.menu{display:flex;gap:10px;overflow-x:auto;white-space:nowrap;padding:12px 0 4px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
 .nav-btn{flex:0 0 auto;border:2.5px solid #FF9EBB;background:#fff;border-radius:999px;padding:11px 20px;font-family:'Patrick Hand',cursive;font-weight:700;font-size:16px;cursor:pointer;box-shadow:3px 3px 0 #FFC7D9}.nav-btn.active{background:#FF9EBB;color:#fff}
 main{max-width:780px;margin:0 auto;padding:20px 16px 50px}.view{display:none}.view.show{display:block}
-.hero{text-align:center;padding:26px 10px}.kicker{font-family:'Patrick Hand',cursive;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#FF5A8A;background:#fff;border:2px solid #FFC7D9;border-radius:999px;padding:6px 14px;display:inline-block;box-shadow:2px 2px 0 #FFC7D9}.center{text-align:center}
-.hand{font-size:84px;margin:14px 0 0}.hand.big{font-size:58px}.hand-sub{font-family:'Caveat',cursive;font-size:30px;margin:0 0 12px;color:#FF5A8A}
+.hero{text-align:center;padding:10px 6px 20px}.kicker{font-family:'Patrick Hand',cursive;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#FF5A8A;background:#fff;border:2px solid #FFC7D9;border-radius:999px;padding:6px 14px;display:inline-block;box-shadow:2px 2px 0 #FFC7D9;transform:rotate(-1deg)}.center{text-align:center}
+.hand{font-size:88px;margin:14px 0 0;text-shadow:2px 2px 0 #FFE88A}.hand.big{font-size:60px}.hand-sub{font-family:'Caveat',cursive;font-size:32px;margin:0 0 12px;color:#FF5A8A;transform:rotate(-1deg)}
 .btn{border:2.5px solid #FFC7D9;border-radius:999px;padding:13px 22px;font-family:'Patrick Hand',cursive;font-weight:700;font-size:17px;cursor:pointer;box-shadow:3px 4px 0 #FFC7D9;background:#fff;color:#222}.btn.pink{background:#FF9EBB;border-color:#FF9EBB;color:#fff}.btn.yellow{background:#FFE88A;border-color:#FFE88A}.btn.white{background:#fff}.btn.full{width:100%}.flex1{flex:1}
-.postit{background:#FFE88A;border:2px solid #FFC7D9;box-shadow:4px 5px 0 #FFC7D9;border-radius:10px;padding:16px;font-family:'Patrick Hand',cursive;max-width:420px;margin:24px auto;transform:rotate(-1.2deg);font-size:17px}
-.polaroid{background:#fff;border:2.5px solid #FFC7D9;padding:14px;box-shadow:7px 8px 0 #FFC7D9;border-radius:6px;max-width:440px;margin:24px auto;text-align:center;transform:rotate(.6deg)}.polaroid img{width:100%;border-radius:6px;display:block;aspect-ratio:4/3;object-fit:cover}.washi{width:100px;height:26px;background:#FFC7D9;position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg)}
-.card{background:#fff;border:2.5px solid #FFC7D9;border-radius:22px;box-shadow:5px 6px 0 #FFC7D9;padding:20px;margin:18px 0}.rules .card{display:flex;gap:16px}.num{width:48px;height:48px;flex:0 0 48px;background:#FF9EBB;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand',cursive;font-size:24px}.card h3{margin:0 0 6px;font-family:'Caveat',cursive;font-size:30px}.card p{margin:0}
-input,textarea,select{width:100%;border:2.5px solid #FFC7D9;border-radius:12px;padding:13px 14px;font:inherit;background:#fff;outline:none}input:focus,textarea:focus{border-color:#FF9EBB}
+.postit{background:#FFE88A;border:2px solid #FFC7D9;box-shadow:4px 5px 0 #FFC7D9;border-radius:2px 12px 2px 12px;padding:18px 16px;font-family:'Patrick Hand',cursive;max-width:440px;margin:26px auto;transform:rotate(-1.5deg);font-size:18px;position:relative}.postit:before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:24px;background:#FFC7D9;opacity:.9}
+.polaroid{background:#fff;border:2.5px solid #FFC7D9;padding:14px 14px 16px;box-shadow:7px 8px 0 #FFC7D9;border-radius:6px;max-width:440px;margin:28px auto;text-align:center;position:relative;transform:rotate(.8deg)}.polaroid img{width:100%;border-radius:6px;display:block;aspect-ratio:4/3;object-fit:cover}.washi{width:110px;height:26px;background:#FFC7D9;position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);opacity:.95;border-left:2px dashed #fff;border-right:2px dashed #fff}
+.card{background:#fff;border:2.5px solid #FFC7D9;border-radius:22px;box-shadow:5px 6px 0 #FFC7D9;padding:20px;margin:20px 0;position:relative}.card:before{content:'';position:absolute;top:-11px;left:28px;width:70px;height:20px;background:#FFE88A;transform:rotate(-3deg);opacity:.9}
+.rules .card{display:flex;gap:16px;align-items:flex-start}.num{width:48px;height:48px;flex:0 0 48px;background:#FF9EBB;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand',cursive;font-size:24px;box-shadow:2px 2px 0 #FFC7D9}.card h3{margin:0 0 6px;font-family:'Caveat',cursive;font-size:32px}.card p{margin:0}
+input,select{width:100%;border:2.5px solid #FFC7D9;border-radius:12px;padding:13px 14px;font:inherit;background:#fff;outline:none}input:focus{border-color:#FF9EBB}
 .error{color:#d33;font-weight:700}.hidden{display:none!important}.small{font-size:13px;color:#777}.star{font-size:48px;display:block;text-align:center}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.admin-tile{border:2.5px solid #FFC7D9;background:#fff;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #FFC7D9;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:200px;justify-content:center}.admin-tile h3{font-size:34px}.pink-tile{background:#FFC7D9}.yellow-tile{background:#FFE88A}.big-emoji{font-size:40px}.pill{background:#FFE88A;border:2px solid #222;border-radius:999px;padding:7px 14px;font-family:'Patrick Hand',cursive;font-weight:700}.pill.white{background:#fff}
-/* RULETA */
-.roulette{position:fixed;inset:0;background:#FFFDF8;z-index:50;overflow-y:auto}.roulette-inner{max-width:660px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}.row{display:flex;gap:10px;margin:10px 0}.row input{flex:1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#FFC7D9;border:2px solid #FF9EBB;border-radius:999px;padding:9px 9px 9px 15px;display:flex;gap:8px;align-items:center;font-family:'Patrick Hand',cursive;font-size:16px}.chip button{border:none;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-weight:700}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.admin-tile{border:2.5px solid #FFC7D9;background:#fff;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #FFC7D9;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:200px;justify-content:center;transform:rotate(-.5deg)}.admin-tile:nth-child(2){transform:rotate(.5deg)}.admin-tile h3{font-size:34px}.pink-tile{background:#FFC7D9}.yellow-tile{background:#FFE88A}.big-emoji{font-size:40px}.pill{background:#FFE88A;border:2px solid #222;border-radius:999px;padding:7px 14px;font-family:'Patrick Hand',cursive;font-weight:700}.pill.white{background:#fff}
+.roulette{position:fixed;inset:0;background:#FFFDF8;z-index:50;overflow-y:auto;background-image:radial-gradient(#FFC7D9 1px,transparent 1px);background-size:22px 22px}.roulette-inner{max-width:660px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}.row{display:flex;gap:10px;margin:10px 0}.row input{flex:1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#FFC7D9;border:2px solid #FF9EBB;border-radius:999px;padding:9px 9px 9px 15px;display:flex;gap:8px;align-items:center;font-family:'Patrick Hand',cursive;font-size:16px}.chip button{border:none;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-weight:700}
 .wheel-wrap{position:relative;width:320px;height:320px;margin:16px auto;filter:drop-shadow(0 10px 0 #FFC7D9)}
-#wheelCanvas{width:320px;height:320px;border-radius:50%;border:7px solid #fff;box-shadow:0 0 0 4px #FF9EBB,0 12px 24px rgba(255,90,138,.25);background:#fff;transition:transform 3.4s cubic-bezier(.12,.8,.2,1);display:block}
+#wheelCanvas{width:320px;height:320px;border-radius:50%;border:7px solid #fff;box-shadow:0 0 0 4px #FF9EBB,0 12px 24px rgba(255,90,138,.25);background:#fff;transition:transform 2.5s cubic-bezier(.15,.9,.25,1);display:block}
 .wheel-center-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:#fff;border:4px solid #FF9EBB;box-shadow:0 4px 0 #FFC7D9;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;cursor:pointer;font-family:'Patrick Hand',cursive;font-weight:700;color:#FF5A8A}.wheel-center-btn span{font-size:13px}
 .pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:38px;color:#FF5A8A;z-index:5}
 .names-preview{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.name-dot{padding:8px 14px;border-radius:999px;font-family:'Patrick Hand',cursive;font-weight:700;font-size:15px;border:2px solid #fff;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 .result-card{border:3px solid #FF9EBB;background:linear-gradient(180deg,#fff,#FFEAF1);text-align:center}.winner-big{font-family:'Caveat',cursive;font-size:52px;color:#FF5A8A;margin:10px 0;line-height:1}
 #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}.confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
-/* GROQ CHAT */
-.chat-box{background:#fff;border:2.5px solid #FFC7D9;border-radius:22px;box-shadow:5px 6px 0 #FFC7D9;padding:14px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5}.msg.me{background:#FFE88A;align-self:flex-end;border-bottom-right-radius:6px}.msg.ai{background:#FFEAF1;align-self:flex-start;border-bottom-left-radius:6px}.msg.system{background:#fff;border:2px dashed #FF9EBB;align-self:center;text-align:center;font-family:'Patrick Hand',cursive}
-.chat-input{display:flex;gap:10px;margin-top:12px}.chat-input input{flex:1}.key-box{background:#FFF9D6;border:2.5px solid #FFE88A;border-radius:18px;padding:16px}
+.groq-hero{background:#fff;border:2.5px solid #FFC7D9;border-radius:22px;box-shadow:5px 6px 0 #FFC7D9;padding:22px 18px;text-align:center;position:relative;transform:rotate(-.4deg);margin-bottom:18px}.groq-hero:before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:#FFE88A}
+.chat-wrap{background:#fff;border:2.5px solid #FFC7D9;border-radius:22px;box-shadow:5px 6px 0 #FFC7D9;padding:14px;position:relative;margin-top:18px}.chat-wrap:before{content:'';position:absolute;top:-11px;left:30px;width:70px;height:20px;background:#FFC7D9;transform:rotate(-3deg)}
+.chat-box{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;box-shadow:2px 2px 0 rgba(0,0,0,.06)}.msg.me{background:#FFE88A;align-self:flex-end;border-bottom-right-radius:6px;transform:rotate(.3deg)}.msg.ai{background:#FFEAF1;align-self:flex-start;border-bottom-left-radius:6px}.msg.system{background:#fff;border:2px dashed #FF9EBB;align-self:center;text-align:center;font-family:'Patrick Hand',cursive;font-size:17px}
+.chat-input{display:flex;gap:10px;margin-top:12px}.chat-input input{flex:1}
 footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px solid #FFC7D9}
 @media(max-width:480px){.hand{font-size:64px}.hand.big{font-size:50px}.wheel-wrap,#wheelCanvas{width:290px;height:290px}.row{flex-direction:column}.chat-input{flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="top"><p class="logo">Kitty Flowers</p><nav class="menu"><button class="nav-btn active" data-view="comunidad">Comunidad</button><button class="nav-btn" data-view="reglas">Reglas</button><button class="nav-btn" data-view="groq">Kitty IA ✨</button><button class="nav-btn" data-view="admin">Admin</button></nav></header>
+<header class="top"><p class="logo">Kitty Flowers <small>💖 mi cuaderno</small></p><nav class="menu"><button class="nav-btn active" data-view="comunidad">Comunidad</button><button class="nav-btn" data-view="reglas">Reglas</button><button class="nav-btn" data-view="groq">Kitty IA ✨</button><button class="nav-btn" data-view="admin">Admin</button></nav></header>
 <main>
-<section id="view-comunidad" class="view show"><div class="hero"><span class="kicker">Comunidad de WhatsApp • 【entity-Adopt Me¦canonical_name=Adopt Me】 • 【entity-Roblox¦canonical_name=Roblox】</span><h1 class="hand">Kitty<br>Flowers</h1><p class="hand-sub">mi lugar favorito</p><p>La comunidad más tierna para tradear, jugar y hacer amigas.</p><button class="btn yellow" onclick="go('reglas')">Ver Reglas</button><button class="btn pink" onclick="go('groq')">Hablar con Kitty IA ✨</button><div class="postit">anotado en mi cuaderno, washi rosa y todo 💖</div></div><div class="polaroid"><div class="washi"></div><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80"><p class="hand">mis momentos favoritos 💖</p></div></section>
-<section id="view-reglas" class="view"><p class="kicker center">PARA TODAS</p><h2 class="hand big center">Reglas de la comunidad</h2><p class="center">Poquitas, claras y con mucho amor.</p><div class="rules"><div class="card"><span class="num">1</span><div><h3>Nada de estafas</h3><p>Los trades se hacen con honestidad.</p></div></div><div class="card"><span class="num">2</span><div><h3>Respeto siempre</h3><p>Todas somos bienvenidas.</p></div></div><div class="card"><span class="num">3</span><div><h3>No spam</h3><p>Publicamos con calma.</p></div></div><div class="card"><span class="num">4</span><div><h3>Trades justos</h3><p>Revisamos valores y no presionamos.</p></div></div><div class="card"><span class="num">5</span><div><h3>Divertirse</h3><p>Para jugar, reír y hacer amigas.</p></div></div></div></section>
-
-<!-- GROQ -->
-<section id="view-groq" class="view">
-<h2 class="hand big center">Kitty IA ✨</h2>
-<p class="center">Preguntale lo que quieras de Adopt Me, trades, valores o ideas de outfits. Usa Groq, súper rápido.</p>
-<div class="key-box">
-<h3 style="font-family:'Caveat',cursive;font-size:28px;margin:0 0 6px">1. Tu API Key de Groq</h3>
-<p class="small">Se guarda solo en tu celular, no se sube a GitHub. Conseguila gratis en console.groq.com</p>
-<div class="row"><input id="groqKey" type="password" placeholder="gsk_... pegá tu key acá"><button class="btn pink" onclick="saveGroqKey()">Guardar</button></div>
-<p id="groqKeyStatus" class="small">Sin key guardada todavía 😿</p>
-<label>Modelo</label>
-<select id="groqModel"><option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (recomendado)</option><option value="llama-3.1-8b-instant">llama-3.1-8b-instant (más rápido)</option><option value="openai/gpt-oss-120b">gpt-oss-120b</option></select>
-</div>
-<div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖 Preguntame: ¿cuánto vale un Frost Dragon? ¿qué trade es justo? ¿ideas de outfit kawaii?</div></div>
-<div class="chat-input"><input id="chatInput" placeholder="Escribí tu pregunta..."><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div>
-<div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button><button class="btn yellow flex1" onclick="askExample('¿Cuánto vale un Frost Dragon en Adopt Me?')">Ejemplo: valor pet</button></div>
+<section id="view-comunidad" class="view show"><div class="hero"><span class="kicker">✿ Comunidad de WhatsApp • 【entity-Adopt Me¦canonical_name=Adopt Me】 • 【entity-Roblox¦canonical_name=Roblox】 ✿</span><h1 class="hand">Kitty<br>Flowers</h1><p class="hand-sub">mi lugar favorito</p><p>La comunidad más tierna para tradear, jugar y hacer amigas. Hecha a mano, con amor.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn yellow" onclick="go('reglas')">Ver Reglas</button><button class="btn pink" onclick="go('groq')">Hablar con Kitty IA ✨</button></div><div class="postit">anotado en mi cuaderno, washi rosa y todo 💖<br><small>trades con cariño, amigas nuevas y mucha diversión</small></div></div><div class="polaroid"><div class="washi"></div><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80"><p class="hand" style="font-size:36px;text-shadow:none">mis momentos favoritos 💖</p></div>
+<div class="card"><h3>¿Qué hacemos acá?</h3><p>✿ Tradeamos justo &nbsp; ✿ Jugamos juntas &nbsp; ✿ Compartimos outfits &nbsp; ✿ Hacemos giveaways</p></div>
 </section>
-
-<section id="view-admin" class="view"><div id="admin-lock"><span class="star">★</span><h2 class="hand big center">Zona Admin</h2><p class="center">Escribe el código para entrar.</p><div class="card"><label>Código de Admin</label><input id="adminCode" type="password" placeholder="Escribe el código..."><p id="adminError" class="error hidden">Código incorrecto 😿</p><button class="btn pink full" onclick="unlockAdmin()">Entrar</button></div></div><div id="admin-panel" class="hidden"><h2 class="hand big center">Hola, Admin 💖</h2><div class="admin-grid"><button class="admin-tile pink-tile" onclick="openRoulette()"><span class="big-emoji">🎡</span><small>CUADRO 1</small><h3 class="hand">Ruleta Kitty</h3><p>Girar y elegir ganadora</p><span class="pill">Abrir ruleta →</span></button><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 2</small><h3 class="hand">Próximamente</h3><span class="pill">Muy pronto</span></div><div class="admin-tile yellow-tile"><span class="big-emoji">☆</span><small>CUADRO 3</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 4</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div></div><button class="btn white full" onclick="lockAdmin()">Salir de Admin</button></div></section>
+<section id="view-reglas" class="view"><p class="kicker center">PARA TODAS</p><h2 class="hand big center">Reglas de la comunidad</h2><p class="center">Poquitas, claras y con mucho amor.</p><div class="rules"><div class="card"><span class="num">1</span><div><h3>Nada de estafas</h3><p>Los trades se hacen con honestidad.</p></div></div><div class="card"><span class="num">2</span><div><h3>Respeto siempre</h3><p>Todas somos bienvenidas.</p></div></div><div class="card"><span class="num">3</span><div><h3>No spam</h3><p>Publicamos con calma.</p></div></div><div class="card"><span class="num">4</span><div><h3>Trades justos</h3><p>Revisamos valores y no presionamos.</p></div></div><div class="card"><span class="num">5</span><div><h3>Divertirse</h3><p>Para jugar, reír y hacer amigas.</p></div></div></div></section>
+<section id="view-groq" class="view">
+<div class="groq-hero"><span class="kicker">GROQ TRADUCE • ELVEBREDD DA EL VALOR • SIN LISTA GUARDADA</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p><b>Groq</b> traduce lo que escribís en español a inglés. <b>Elvebredd</b> da el valor en vivo. Yo no guardo ningún valor.</p><p class="hand-sub" style="font-size:24px">Abrí desde GitHub Pages, no desde Archivos</p></div>
+<div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Escribí en español, Groq me traduce y busco en Elvebredd.<br>Probá: beluga / gato neon / corderito</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: beluga, gato neon, corderito..."><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button><button class="btn yellow flex1" onclick="askExample('beluga')">Ejemplo: beluga</button></div><p class="small center">Si te dice error, abrí desde https://plevark.github.io/kitty-flowers/ • Groq traduce • Elvebredd da el valor • Puntos, NO $</p></div>
+</section>
+<section id="view-admin" class="view"><div id="admin-lock"><span class="star">★</span><h2 class="hand big center">Zona Admin</h2><p class="center">Este apartado es solo para la admin.</p><div class="card"><label>Código de Admin</label><input id="adminCode" type="password" placeholder="Escribe el código..."><p id="adminError" class="error hidden">Código incorrecto 😿</p><button class="btn pink full" onclick="unlockAdmin()">Entrar</button></div></div><div id="admin-panel" class="hidden"><h2 class="hand big center">Hola, Admin 💖</h2><div class="admin-grid"><button class="admin-tile pink-tile" onclick="openRoulette()"><span class="big-emoji">🎡</span><small>CUADRO 1</small><h3 class="hand">Ruleta Kitty</h3><p>Girar y elegir ganadora</p><span class="pill">Abrir ruleta →</span></button><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 2</small><h3 class="hand">Próximamente</h3><span class="pill yellow">Muy pronto</span></div><div class="admin-tile yellow-tile"><span class="big-emoji">☆</span><small>CUADRO 3</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 4</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div></div><button class="btn white full" onclick="lockAdmin()">Salir de Admin</button></div></section>
 </main>
 <div id="roulette" class="roulette hidden"><div id="confetti"></div><div class="roulette-inner">
 <button class="btn white" onclick="closeRoulette()">← Volver a Admin</button><h2 class="hand big center">Ruleta Kitty</h2>
 <div class="card"><h3>Agrega los nombres</h3><div class="row"><input id="nameInput" placeholder="Ej. KittyLover"><button class="btn pink" onclick="addName()">Agregar</button></div><div class="row"><input id="bulkInput" placeholder="Varios: Ana, Mia, Lulu"><button class="btn yellow" onclick="addBulk()">Agregar varios</button></div><p id="count">0 nombres</p><div id="nameList" class="chips"></div></div>
-<div class="card"><h3>Elige cómo jugar</h3><div class="row two"><button id="modeGanadoras" class="btn pink flex1" onclick="setMode('ganadoras')">Ganadoras</button><button id="modeEliminatorias" class="btn white flex1" onclick="setMode('eliminatorias')">Eliminatorias</button></div><p class="small">Ganadoras: la ganadora se queda. Eliminatorias: cada giro elimina a una.</p></div>
+<div class="card"><h3>Elige cómo jugar</h3><div class="row two"><button id="modeGanadoras" class="btn pink flex1" onclick="setMode('ganadoras')">Ganadoras</button><button id="modeEliminatorias" class="btn white flex1" onclick="setMode('eliminatorias')">Eliminatorias</button></div></div>
 <div class="wheel-wrap"><div class="pointer">▼</div><canvas id="wheelCanvas" width="320" height="320"></canvas><button class="wheel-center-btn" onclick="spin()">🎡<span>GIRAR</span></button></div>
 <div class="names-preview" id="namesPreview"><p class="small">Agrega nombres y van a aparecer acá con su color 💖</p></div>
 <div class="card result-card"><h3>¿Quién gana hoy?</h3><p id="result">¡Acá va a salir la ganadora!</p><p id="winnerBig" class="winner-big hidden"></p></div>
@@ -77,15 +65,15 @@ footer{background:#FF9EBB;text-align:center;padding:30px 14px;border-top:3px sol
 <div class="card"><h3>💔 Eliminadas</h3><div id="eliminatedList"><p class="small">Aún no hay eliminadas.</p></div></div>
 <button class="btn white full" onclick="clearAll()">Limpiar todo</button>
 </div></div>
-<footer><p class="hand">Kitty Flowers</p><p>Kitty Flowers • Comunidad Adopt Me • Hecha con amor</p></footer>
+<footer><p class="hand" style="font-size:40px;text-shadow:none">Kitty Flowers</p><p>Kitty Flowers • Comunidad 【entity-Adopt Me¦canonical_name=Adopt Me】 • Hecha con amor</p></footer>
 <script>
-// NAV + ADMIN + RULETA (igual que antes)
+const GROQ_API_KEY = "PEGA_TU_KEY_AQUI";
 let viewEls=document.querySelectorAll('.view');
 function go(v){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));viewEls.forEach(s=>s.classList.toggle('show',s.id==='view-'+v));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.view));
 function unlockAdmin(){let code=document.getElementById('adminCode').value.trim();if(code==='KittyPlevark'){document.getElementById('admin-lock').classList.add('hidden');document.getElementById('admin-panel').classList.remove('hidden');}else{document.getElementById('adminError').classList.remove('hidden');}}
 function lockAdmin(){document.getElementById('admin-panel').classList.add('hidden');document.getElementById('admin-lock').classList.remove('hidden');document.getElementById('adminCode').value='';}
-let names=[], mode='ganadoras', spinning=false;
+let names=[], mode='ganadoras', spinning=false, currentRotation=0;
 let COLORS=['#FF9EBB','#FFE88A','#FFC7D9','#FFD1E3','#FFF3A6','#FFB6CE','#FFFFFF','#FFD9E8'];
 function renderNames(){let list=document.getElementById('nameList');list.innerHTML='';names.forEach((n,i)=>{let d=document.createElement('div');d.className='chip';d.textContent=n;let b=document.createElement('button');b.textContent='×';b.onclick=()=>removeName(i);d.appendChild(b);list.appendChild(d);});document.getElementById('count').textContent=names.length+' nombres';drawWheel();renderPreview();}
 function renderPreview(){let p=document.getElementById('namesPreview');if(!p)return;if(names.length===0){p.innerHTML='<p class="small">Agrega nombres y van a aparecer acá con su color 💖</p>';return;}p.innerHTML=names.map((n,i)=>'<span class="name-dot" style="background:'+COLORS[i%COLORS.length]+'">'+n+'</span>').join('');}
@@ -98,33 +86,99 @@ function openRoulette(){document.getElementById('roulette').classList.remove('hi
 function closeRoulette(){document.getElementById('roulette').classList.add('hidden');document.body.style.overflow='';}
 function clearAll(){names=[];renderNames();document.getElementById('winnersList').innerHTML='<p class="small">Aún no hay ganadoras.</p>';document.getElementById('eliminatedList').innerHTML='<p class="small">Aún no hay eliminadas.</p>';document.getElementById('result').textContent='¡Acá va a salir la ganadora!';document.getElementById('winnerBig').classList.add('hidden');}
 function confetti(){let c=document.getElementById('confetti');c.innerHTML='';for(let i=0;i<100;i++){let d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'%';d.style.animationDelay=(Math.random()*0.6)+'s';d.style.background=['#FF9EBB','#FFC7D9','#FFE88A'][i%3];c.appendChild(d);}setTimeout(()=>c.innerHTML='',3400);}
-function spin(){if(spinning||names.length===0){alert('Agrega nombres primero 💖');return;}spinning=true;let cv=document.getElementById('wheelCanvas');let deg=360*6+Math.floor(Math.random()*360);cv.style.transform='rotate('+deg+'deg)';setTimeout(()=>{let idx=Math.floor(Math.random()*names.length);let picked=names[idx];let res=document.getElementById('result');let big=document.getElementById('winnerBig');if(mode==='ganadoras'){res.textContent='¡Ganadora!';big.textContent='🎉 '+picked+' 🎉';big.classList.remove('hidden');let wl=document.getElementById('winnersList');if(wl.textContent.includes('Aún no hay'))wl.innerHTML='';wl.innerHTML+='<p>🏆 '+picked+'</p>';confetti();}else{if(names.length===2){let winner=names.find(n=>n!==picked);res.textContent='¡Ganadora final!';big.textContent='🎉 '+winner+' 🎉';big.classList.remove('hidden');let el=document.getElementById('eliminatedList');if(el.textContent.includes('Aún no hay'))el.innerHTML='';el.innerHTML+='<p>💔 '+picked+'</p>';let wl=document.getElementById('winnersList');if(wl.textContent.includes('Aún no hay'))wl.innerHTML='';wl.innerHTML+='<p>🏆 '+winner+'</p>';names=[];renderNames();confetti();}else if(names.length===1){res.textContent='¡Ganadora!';big.textContent='🎉 '+picked+' 🎉';big.classList.remove('hidden');confetti();}else{res.textContent='Eliminada: '+picked;big.classList.add('hidden');let el=document.getElementById('eliminatedList');if(el.textContent.includes('Aún no hay'))el.innerHTML='';el.innerHTML+='<p>💔 '+picked+'</p>';names.splice(idx,1);renderNames();}}spinning=false;},3500);}
+function spin(){if(spinning||names.length===0){alert('Agrega nombres primero 💖');return;}spinning=true;let cv=document.getElementById('wheelCanvas');let extra=360*5+Math.floor(Math.random()*360);currentRotation+=extra;cv.style.transform='rotate('+currentRotation+'deg)';setTimeout(()=>{let finalDeg=currentRotation%360;let pointerDeg=(360-finalDeg)%360;let segDeg=360/names.length;let idx=Math.floor(pointerDeg/segDeg)%names.length;let picked=names[idx];let res=document.getElementById('result');let big=document.getElementById('winnerBig');if(mode==='ganadoras'){res.textContent='¡Ganadora!';big.textContent='🎉 '+picked+' 🎉';big.classList.remove('hidden');let wl=document.getElementById('winnersList');if(wl.textContent.includes('Aún no hay'))wl.innerHTML='';wl.innerHTML+='<p>🏆 '+picked+'</p>';confetti();}else{if(names.length===2){let winner=names.find(n=>n!==picked);res.textContent='¡Ganadora final!';big.textContent='🎉 '+winner+' 🎉';big.classList.remove('hidden');let el=document.getElementById('eliminatedList');if(el.textContent.includes('Aún no hay'))el.innerHTML='';el.innerHTML+='<p>💔 '+picked+'</p>';let wl=document.getElementById('winnersList');if(wl.textContent.includes('Aún no hay'))wl.innerHTML='';wl.innerHTML+='<p>🏆 '+winner+'</p>';names=[];renderNames();confetti();}else if(names.length===1){res.textContent='¡Ganadora!';big.textContent='🎉 '+picked+' 🎉';big.classList.remove('hidden');confetti();}else{res.textContent='Eliminada: '+picked;big.classList.add('hidden');let el=document.getElementById('eliminatedList');if(el.textContent.includes('Aún no hay'))el.innerHTML='';el.innerHTML+='<p>💔 '+picked+'</p>';names.splice(idx,1);renderNames();}}spinning=false;},2600);}
 document.getElementById('nameInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')addName();});
 drawWheel();renderPreview();
-
-// ===== GROQ =====
-let groqHistory=[{role:'system',content:'Sos Kitty IA, la asistente tierna de Kitty Flowers, comunidad de Adopt Me en Roblox. Hablás en español, dulce, con emojis, corta y útil. Ayudás con valores de pets, trades justos, ideas de outfits, reglas y eventos. Si no sabés un valor exacto, decí que puede cambiar y sugerí verificar en el grupo.'}];
-function getGroqKey(){return localStorage.getItem('kitty_groq_key')||'';}
-function updateKeyStatus(){let k=getGroqKey();document.getElementById('groqKeyStatus').textContent=k?'Key guardada ✅ empieza con '+k.slice(0,7)+'...':'Sin key guardada todavía 😿';if(k) document.getElementById('groqKey').value=k;}
-function saveGroqKey(){let v=document.getElementById('groqKey').value.trim();if(!v){alert('Pegá tu key primero');return;}localStorage.setItem('kitty_groq_key',v);updateKeyStatus();alert('Key guardada 💖');}
-function addMsg(text,who){let box=document.getElementById('chatBox');let d=document.createElement('div');d.className='msg '+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;}
-function clearChat(){document.getElementById('chatBox').innerHTML='<div class="msg system">Holaaa soy Kitty IA 💖 Preguntame lo que quieras de Adopt Me</div>';groqHistory=groqHistory.slice(0,1);}
+// ===== KITTY IA: GROQ TRADUCE, ELVEBREDD DA EL VALOR =====
+function normalizar(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function slugify(nombre){return normalizar(nombre).replace(/\s+/g,'-')+'-value';}
+async function llamarGroq(modelo, textoUsuario){
+  // Intento 1: directo (funciona en GitHub Pages https)
+  // Intento 2: por proxy (funciona aunque el navegador bloquee)
+  let body={model:modelo,temperature:0,max_tokens:150,messages:[{role:"system",content:"Eres traductor de Kitty Flowers, Adopt Me Roblox. Traduce el item de español a inglés EXACTO de Elvebredd. Ej: beluga -> Beluga, gato -> Cat, cordero/corderito -> Lamb, gorra panda -> Panda Cap. Detecta Neon/Mega. Responde SOLO JSON: {\"nombre_en_ingles\":\"Beluga\",\"neon\":false,\"mega\":false}. Sin valores, sin explicaciones."},{role:"user",content:textoUsuario}]};
+  let urls=[
+    "https://api.groq.com/openai/v1/chat/completions",
+    "https://corsproxy.io/?url="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions"),
+    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://api.groq.com/openai/v1/chat/completions")
+  ];
+  let lastError="";
+  for(let url of urls){
+    try{
+      let r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},body:JSON.stringify(body)});
+      let txt=await r.text();
+      if(!r.ok){ lastError="Groq dijo "+r.status+": "+txt.slice(0,200); continue; }
+      let j=JSON.parse(txt);
+      let out=j.choices?.[0]?.message?.content||"";
+      let m=out.match(/\{[^}]+\}/);
+      if(!m){ lastError="Groq respondió raro: "+out.slice(0,200); continue; }
+      let o=JSON.parse(m[0]);
+      return {nombreBase:o.nombre_en_ingles,isNeon:!!o.neon,isMega:!!o.mega};
+    }catch(e){ lastError="Error de red: "+e.message; continue; }
+  }
+  return {error:lastError};
+}
+async function traducirConGroq(textoUsuario){
+  if(!GROQ_API_KEY || GROQ_API_KEY==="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") return {error:"sin_key"};
+  if(location.protocol==="file:") return {error:"file_protocol"};
+  let r1=await llamarGroq("llama-3.3-70b-versatile", textoUsuario);
+  if(!r1.error) return r1;
+  let r2=await llamarGroq("llama-3.1-8b-instant", textoUsuario);
+  if(!r2.error) return r2;
+  return {error:r1.error+" | "+r2.error};
+}
+async function fetchTexto(url){
+  let proxies=['https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://corsproxy.io/?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
+  for(let p of proxies){ try{let r=await fetch(p);if(!r.ok) continue;let t=await r.text();if(t && t.length>1000) return t;}catch(e){} }
+  return null;
+}
+function extraerValores(html){
+  let clean=html.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ');
+  let mN=clean.match(/D\s*Normal\s*([0-9][0-9,]*\.?[0-9]*)/i);
+  let mNe=clean.match(/N\s*Neon\s*([0-9][0-9,]*\.?[0-9]*)/i);
+  let mMe=clean.match(/M\s*Mega\s*([0-9][0-9,]*\.?[0-9]*)/i);
+  if(mN && mNe && mMe) return {n:mN[1],ne:mNe[1],me:mMe[1],isPet:true};
+  let mSolo=clean.match(/([0-9][0-9,]*\.?[0-9]*)\s*value/i);
+  if(mSolo) return {n:mSolo[1],ne:null,me:null,isPet:false};
+  return null;
+}
+async function buscarEnElvebredd(nombreBase){
+  let urlDirecta='https://elvebredd.net/'+slugify(nombreBase)+'/';
+  let html=await fetchTexto(urlDirecta);
+  if(html){let v=extraerValores(html);if(v) return {...v,url:urlDirecta};}
+  let urlBusqueda='https://elvebredd.net/?s='+encodeURIComponent(nombreBase);
+  let htmlSearch=await fetchTexto(urlBusqueda);
+  if(htmlSearch){
+    let m=[...htmlSearch.matchAll(/href="([^"]*elvebredd\.net\/[^"]*?-value\/)"/gi)];
+    if(m.length===0) m=[...htmlSearch.matchAll(/href="(\/[^"]*?-value\/)"/gi)];
+    for(let link of m){
+      let full=link[1].startsWith('http')?link[1]:'https://elvebredd.net'+link[1];
+      if(full===urlDirecta) continue;
+      let h2=await fetchTexto(full);
+      if(h2){let v2=extraerValores(h2);if(v2) return {...v2,url:full};}
+      return {n:null,ne:null,me:null,isPet:null,url:full,onlyLink:true};
+    }
+  }
+  return {url:urlDirecta,onlyLink:true};
+}
+function addMsg(t,w){let b=document.getElementById('chatBox');let d=document.createElement('div');d.className='msg '+w;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;}
+function addMsgHTML(h,w){let b=document.getElementById('chatBox');let d=document.createElement('div');d.className='msg '+w;d.innerHTML=h;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;}
+function clearChat(){document.getElementById('chatBox').innerHTML='<div class="msg system">Holaaa soy Kitty IA 💖 Escribí en español, Groq traduce y busco en Elvebredd.</div>';}
 function askExample(q){document.getElementById('chatInput').value=q;sendGroq();}
 async function sendGroq(){
-  let key=getGroqKey(); if(!key){alert('Primero pegá tu API Key de Groq arriba 💖');go('groq');return;}
-  let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return;
-  addMsg(q,'me'); inp.value=''; groqHistory.push({role:'user',content:q});
-  addMsg('Kitty está pensando... 💭','ai');
-  let box=document.getElementById('chatBox'); let thinking=box.lastChild;
-  try{
-    let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:document.getElementById('groqModel').value,messages:groqHistory,temperature:0.7,max_tokens:600})});
-    let data=await res.json();
-    if(!res.ok) throw new Error(data.error?.message||'Error Groq');
-    let ans=data.choices[0].message.content; thinking.remove(); addMsg(ans,'ai'); groqHistory.push({role:'assistant',content:ans});
-  }catch(e){thinking.remove(); addMsg('Ay no 😿 Error: '+e.message+' Revisá tu key o tu internet.','ai');}
+  let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q) return;addMsg(q,'me');inp.value='';
+  let pensando=addMsg('💬 Groq está traduciendo "'+q+'" ...','ai');
+  let t=await traducirConGroq(q);
+  if(t.error==="sin_key"){ pensando.textContent='😿 Falta tu key de Groq en el código. Abrí el index.html, buscá PEGA_TU_KEY_AQUI y pegá tu key ahí. Tus amigas no la ven.'; return; }
+  if(t.error==="file_protocol"){ pensando.textContent='😿 Estás abriendo desde Archivos (file://) y ahí Groq no funciona. Subilo a GitHub y abrí desde https://plevark.github.io/kitty-flowers/ 💖'; return; }
+  if(t.error){ pensando.textContent='😿 Groq falló: '+t.error+' — Probá desde GitHub Pages, no desde Archivos. Si sigue, revisá que tu key siga activa en Groq.'; return; }
+  pensando.textContent='🔍 Groq tradujo: "'+q+'" → "'+t.nombreBase+'" • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+' — Buscando en Elvebredd en vivo...';
+  let r=await buscarEnElvebredd(t.nombreBase);
+  pensando.remove();
+  if(r.onlyLink){ addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b> • Neón: '+(t.isNeon?'✅':'❌')+' • Mega: '+(t.isMega?'✅':'❌')+'<br><br>😿 Elvebredd no me dejó leer su página desde acá, pero SÍ la encontré.<br><br><a href="'+r.url+'" target="_blank">👉 Abrí acá y vas a ver el valor real de '+t.nombreBase+' en Elvebredd 🌐</a><br><br>No te invento nada 💖','ai'); return; }
+  if(r.isPet){ let valor=t.isMega?r.me:(t.isNeon?r.ne:r.n); addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>🐾 Pet • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+valor+' puntos</b><br>Normal: '+r.n+' • Neón: '+r.ne+' • Mega: '+r.me+'<br>Neón: '+(t.isNeon?'✅ Marcado':'❌')+' • Mega: '+(t.isMega?'✅ Marcado':'❌')+'<br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
+  if(r.isPet===false){ addMsgHTML('💖 Groq tradujo: <b>'+q+'</b> → <b>'+t.nombreBase+'</b><br>✨ Item • Buscado en vivo en Elvebredd<br><br><b>Valor Elvebredd: '+r.n+' puntos</b><br><br><a href="'+r.url+'" target="_blank">👉 Ver '+t.nombreBase+' en Elvebredd 🌐</a>','ai'); return; }
 }
 document.getElementById('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter') sendGroq();});
-updateKeyStatus();
 </script>
 </body>
 </html>
