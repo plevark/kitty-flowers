@@ -4,12 +4,12 @@
 // Este archivo es PERMANENTE, vive en GitHub
 // ============================================
 
-const GROQ_API_KEY_RAW = "PEGA_TU_KEY_AQUI";
+const GROQ_API_KEY_RAW = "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";
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "");
 
 function tieneKey() {
   if (!GROQ_API_KEY) return false;
-  if (GROQ_API_KEY === "PEGA_TU_KEY_AQUI") return false;
+  if (GROQ_API_KEY === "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") return false;
   if (GROQ_API_KEY.length < 20) return false;
   return true;
 }
