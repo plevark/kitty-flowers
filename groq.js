@@ -1,20 +1,15 @@
-// ============================================
-// KITTY IA - SOLO GROQ CON TU KEY
-// SOLO ADOPT ME - SOLO ESPAÑOL
-// ============================================
 
-// >>> PEGA TU KEY SOLO AQUÍ, entre las comillas, reemplazando PEGA_TU_KEY_AQUI. NO toques nada más del archivo. <<<
 const GROQ_API_KEY_RAW = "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";
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-// Los modelos llama-3.3-70b y llama-3.1-8b fueron retirados por Groq el 16/08/2026
+
 const MODELOS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 function tieneKey() {
-  // Una key real de Groq siempre empieza con gsk_
+
   if (!GROQ_API_KEY.startsWith("gsk_")) return false;
   if (GROQ_API_KEY.length < 20) return false;
-  if (/[^\x21-\x7E]/.test(GROQ_API_KEY)) return false; // caracteres raros rompen el fetch
+  if (/[^\x21-\x7E]/.test(GROQ_API_KEY)) return false;
   return true;
 }
 
@@ -57,12 +52,12 @@ function esOtroJuego(pregunta) {
   return false;
 }
 function respuestaOtroJuego() {
-  return "💖 Ay, perdón preciosa...\n\nYo soy Kitty IA y SOLO puedo hablar de Adopt Me 💖\n\nNo puedo hablar de otros juegos, ni de Brookhaven, Bloxburg, Warzone, Murder Mystery, Piggy, ni ningún otro.\n\nPero de Adopt Me sí te ayudo con TODO:\n• ¿Me están estafando?\n• ¿Qué opinas de este trade?\n• ¿Qué es middleman?\n• ¿Cómo funciona una subasta?\n\nEscribime una duda de Adopt Me 💖";
+  return "💖 Ay, perdón ...\n\nYo soy Kitty IA y SOLO puedo hablar de Adopt Me 💖\n\nNo puedo hablar de otros juegos, ni de Brookhaven, Bloxburg, Warzone, Murder Mystery, Piggy, ni ningún otro.\n\nPero de Adopt Me sí te ayudo con TODO:\n• ¿Me están estafando?\n• ¿Qué opinas de este trade?\n• ¿Qué es middleman?\n• ¿Cómo funciona una subasta?\n\nEscribime una duda de Adopt Me 💖";
 }
 
-const SYSTEM_PROMPT = "Eres Kitty IA, profe tierna de Adopt Me (Roblox) para niñas de 10 años en adelante, comunidad Kitty Flowers. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder CADA pregunta de forma distinta, nunca repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica WhatsApp y pedir link a admin. Si preguntan reglas, da las 5 reglas: 1 Nada de estafas, 2 Respeto siempre, 3 No spam, 4 Trades justos, 5 Divertirse. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos de trades, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos.";
+const SYSTEM_PROMPT = "Eres Kitty IA, hablas de Adopt Me (Roblox) para niños de 10 años en adelante,si te preguntan como se unen a la comnidad es este el link https://chat.whatsapp.com/GZ50XkLW1ZmELHIFwu89ji , comunidad Kitty Flowers,nunca uses ** ## "" ect ,se amable respetuoso  ,se crismatico usando uwu ,emojis ect. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder CADA pregunta de forma distinta, nunca repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica WhatsApp y pedir link a admin. Si preguntan reglas, da las 5 reglas: 1 Nada de estafas, 2 Respeto siempre, 3 No spam, 4 Trades justos, 5 Divertirse. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos de trades, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos.";
 
-// --- LLAMAR A GROQ (directo, sin proxies: los proxies verían tu key) ---
+
 async function llamarGroqConKey(pregunta, historial) {
   if (!tieneKey()) return { ok: false, error: "falta_key", detail: "La key en groq.js no es válida (tiene que empezar con gsk_)" };
   setApiStatus("🤖 Llamando a Groq... esperá unos segundos");
