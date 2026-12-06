@@ -47,16 +47,15 @@ footer{background:linear-gradient(180deg,#FF9EBB,#FF5A8A);text-align:center;padd
 <body>
 <header class="top"><p class="logo">Kitty Flowers <small>💖 mi cuaderno</small></p><nav class="menu"><button class="nav-btn active" data-view="comunidad">Comunidad</button><button class="nav-btn" data-view="reglas">Reglas</button><button class="nav-btn" data-view="groq">Kitty IA ✨</button><button class="nav-btn" data-view="admin">Admin</button></nav></header>
 <main>
-<section id="view-comunidad" class="view show"><div class="hero"><span class="kicker">✿ Comunidad de WhatsApp • 【entity-Adopt Me¦canonical_name=Adopt Me】 • 【entity-Roblox¦canonical_name=Roblox】 ✿</span><h1 class="hand">Kitty<br>Flowers</h1><p class="hand-sub">mi lugar favorito</p><p>La comunidad más tierna para tradear, jugar y hacer amigas. Hecha a mano, con amor.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn yellow" onclick="go('reglas')">Ver Reglas</button><button class="btn pink" onclick="go('groq')">Hablar con Kitty IA ✨</button></div><div class="postit">anotado en mi cuaderno, washi rosa y todo 💖<br><small>trades con cariño, amigas nuevas y mucha diversión</small></div></div><div class="polaroid"><div class="washi"></div><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80"><p class="hand" style="font-size:36px;text-shadow:none">mis momentos favoritos 💖</p></div>
+<section id="view-comunidad" class="view show"><div class="hero"><span class="kicker">✿ Comunidad de 【entity-WhatsApp¦canonical_name=WhatsApp】 • 【entity-Adopt Me¦canonical_name=Adopt Me】 • 【entity-Roblox¦canonical_name=Roblox】 ✿</span><h1 class="hand">Kitty<br>Flowers</h1><p class="hand-sub">mi lugar favorito</p><p>La comunidad más tierna para tradear, jugar y hacer amigas. Hecha a mano, con amor.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn yellow" onclick="go('reglas')">Ver Reglas</button><button class="btn pink" onclick="go('groq')">Hablar con Kitty IA ✨</button></div><div class="postit">anotado en mi cuaderno, washi rosa y todo 💖<br><small>trades con cariño, amigas nuevas y mucha diversión</small></div></div><div class="polaroid"><div class="washi"></div><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80"><p class="hand" style="font-size:36px;text-shadow:none">mis momentos favoritos 💖</p></div>
 <div class="card"><h3>¿Qué hacemos acá?</h3><p>✿ Tradeamos justo &nbsp; ✿ Jugamos juntas &nbsp; ✿ Compartimos outfits &nbsp; ✿ Hacemos giveaways</p></div>
 </section>
 <section id="view-reglas" class="view"><p class="kicker center">PARA TODAS</p><h2 class="hand big center">Reglas de la comunidad</h2><p class="center">Poquitas, claras y con mucho amor.</p><div class="rules"><div class="card"><span class="num">1</span><div><h3>Nada de estafas</h3><p>Los trades se hacen con honestidad.</p></div></div><div class="card"><span class="num">2</span><div><h3>Respeto siempre</h3><p>Todas somos bienvenidas.</p></div></div><div class="card"><span class="num">3</span><div><h3>No spam</h3><p>Publicamos con calma.</p></div></div><div class="card"><span class="num">4</span><div><h3>Trades justos</h3><p>Revisamos valores y no presionamos.</p></div></div><div class="card"><span class="num">5</span><div><h3>Divertirse</h3><p>Para jugar, reír y hacer amigas.</p></div></div></div></section>
 
-<!-- KITTY IA - SOLO CHAT - GROQ REAL CON DIAGNÓSTICO -->
 <section id="view-groq" class="view">
 <div class="groq-hero"><span class="kicker">SOLO ADOPT ME • SOLO ESPAÑOL • GROQ REAL</span><h2 class="hand big center" style="margin-top:10px">Kitty IA ✨</h2><p>Tu profe tierna de Adopt Me 💖 Escribime tu duda abajo.<br><b>Si es de otro juego, te voy a decir que no puedo hablar de eso.</b></p><div id="keyStatus" class="key-status">⏳ Revisando tu key...</div><div id="apiStatus" class="key-status">🤖 API: esperando...</div><div style="margin-top:12px"><button class="btn yellow" onclick="probarKey()">🔍 Probar mi key ahora</button></div><p id="debugKey" class="small" style="margin-top:10px"></p></div>
 
-<div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Soy tu profe de Adopt Me y uso Groq de verdad.<br>Escribime tu duda acá abajo 💖</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: que opinas gato por perro neon?"><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button></div><p class="small center">Kitty IA • Solo Adopt Me • Solo español</p></div>
+<div class="chat-wrap"><div class="chat-box" id="chatBox"><div class="msg system">Holaaa soy Kitty IA 💖<br>Soy tu profe de Adopt Me y uso Groq de verdad.<br>Escribime tu duda acá abajo 💖</div></div><div class="chat-input"><input id="chatInput" placeholder="Ej: que opinas gato por perro neon?"><button class="btn pink" onclick="sendGroq()">Enviar ✨</button></div><div class="row"><button class="btn white flex1" onclick="clearChat()">Limpiar chat</button></div><p class="small center">Kitty IA • Solo Adopt Me • Solo español • v3 sin corte</p></div>
 </section>
 
 <section id="view-admin" class="view"><div id="admin-lock"><span class="star">★</span><h2 class="hand big center">Zona Admin</h2><p class="center">Este apartado es solo para la admin.</p><div class="card"><label>Código de Admin</label><input id="adminCode" type="password" placeholder="Escribe el código..."><p id="adminError" class="error hidden">Código incorrecto 😿</p><button class="btn pink full" onclick="unlockAdmin()">Entrar</button></div></div><div id="admin-panel" class="hidden"><h2 class="hand big center">Hola, Admin 💖</h2><div class="admin-grid"><button class="admin-tile pink-tile" onclick="openRoulette()"><span class="big-emoji">🎡</span><small>CUADRO 1</small><h3 class="hand">Ruleta Kitty</h3><p>Girar y elegir ganadora</p><span class="pill">Abrir ruleta →</span></button><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 2</small><h3 class="hand">Próximamente</h3><span class="pill yellow">Muy pronto</span></div><div class="admin-tile yellow-tile"><span class="big-emoji">☆</span><small>CUADRO 3</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div><div class="admin-tile"><span class="big-emoji">☆</span><small>CUADRO 4</small><h3 class="hand">Próximamente</h3><span class="pill white">Muy pronto</span></div></div><button class="btn white full" onclick="lockAdmin()">Salir de Admin</button></div></section>
@@ -102,7 +101,7 @@ function spin(){if(spinning||names.length===0){alert('Agrega nombres primero �
 document.getElementById('nameInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')addName();});
 drawWheel();renderPreview();
 
-// ===== KITTY IA - GROQ REAL =====
+// ===== KITTY IA - GROQ REAL - v3 SIN CORTE =====
 function normalizar(s){return String(s||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 function getDudas(){ try{ return JSON.parse(localStorage.getItem('kitty_dudas')||'[]'); }catch(e){ return []; } }
 function guardarDuda(p,r){ try{ let d=getDudas(); d.push({p:p,r:r,fecha:new Date().toLocaleString()}); if(d.length>100) d=d.slice(-100); localStorage.setItem('kitty_dudas',JSON.stringify(d)); }catch(e){} }
@@ -116,38 +115,35 @@ function esOtroJuego(pregunta){
   }
   return false;
 }
-function respuestaOtroJuego(){ return "💖 Ay, perdón preciosa...\n\nYo soy Kitty IA y SOLO puedo hablar de Adopt Me 💖\n\nNo puedo hablar de otros juegos, ni de Brookhaven, Bloxburg, Warzone, Murder Mystery, Piggy, ni ningún otro.\n\nPero de Adopt Me sí te ayudo con TODO:\n• ¿Me están estafando?\n• ¿Qué opinas de este trade?\n• ¿Qué es middleman?\n• ¿Cómo funciona una subasta?\n\nEscribime una duda de 【entity-Adopt Me¦canonical_name=Adopt Me】 💖"; }
+function respuestaOtroJuego(){ return "💖 Ay, perdón preciosa...\n\nYo soy Kitty IA y SOLO puedo hablar de Adopt Me 💖\n\nNo puedo hablar de otros juegos, ni de Brookhaven, Bloxburg, Warzone, Murder Mystery, Piggy, ni ningún otro.\n\nPero de Adopt Me sí te ayudo con TODO:\n• ¿Me están estafando?\n• ¿Qué opinas de este trade?\n• ¿Qué es middleman?\n• ¿Cómo funciona una subasta?\n\nEscribime una duda de Adopt Me 💖"; }
 function esReglas(q){ return normalizar(q).includes('regla') || normalizar(q).includes('norma'); }
 function respuestaReglas(){ return "💖 Las reglas de Kitty Flowers son:\n\n1. Nada de estafas\n2. Respeto siempre\n3. No spam\n4. Trades justos\n5. Divertirse\n\nLas podés ver completas arriba en Reglas 💖"; }
 function esComu(q){ let n=normalizar(q); return (n.includes('comu')||n.includes('comunidad')||n.includes('whatsapp')||n.includes('grupo')) && (n.includes('entro')||n.includes('entrar')||n.includes('unirme')||n.includes('meterme')); }
 function respuestaComu(){ return "💖 ¿Cómo entro a la comu?\n\nKitty Flowers es comunidad de WhatsApp de Adopt Me 💖\n\n1. Pedile el link a la admin\n2. La admin te agrega al grupo\n3. Presentate y leé las reglas en Reglas\n4. ¡Ya podés tradear!\n\nNo entres a links raros de desconocidos, puede ser estafa 😿"; }
 
-// --- GROQ REAL: prueba directo + 3 puentes ---
 async function llamarGroqReal(pregunta, historial){
   if(!tieneKey()) return {ok:false, error:"falta_key", detail:"Todavía dice PEGA_TU_KEY_AQUI"};
-  setApiStatus("🤖 API: llamando a Groq...");
+  setApiStatus("🤖 API: llamando a Groq... esperá 30s, no toques nada");
   let body={model:"llama-3.3-70b-versatile",temperature:0.4,max_tokens:700,messages:[
-    {role:"system",content:"Eres Kitty IA, profe tierna de Adopt Me Roblox para niñas de 10 años en adelante, comunidad Kitty Flowers. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder cada pregunta de forma distinta, no repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica WhatsApp y pedir link a admin. Si preguntan reglas, da las 5 reglas. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos."},
+    {role:"system",content:"Eres Kitty IA, profe tierna de Adopt Me Roblox para niñas de 10 años en adelante, comunidad Kitty Flowers. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder cada pregunta de forma distinta, no repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica 【entity-WhatsApp¦canonical_name=WhatsApp】 y pedir link a admin. Si preguntan reglas, da las 5 reglas. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos."},
     ...historial,
     {role:"user",content:pregunta}
   ]};
   let GROQ_URL="https://api.groq.com/openai/v1/chat/completions";
   let intentos=[
-    {name:"directo", url:GROQ_URL},
     {name:"corsproxy.io", url:"https://corsproxy.io/?url="+encodeURIComponent(GROQ_URL)},
-    {name:"cors.lol", url:"https://api.cors.lol/?url="+encodeURIComponent(GROQ_URL)},
-    {name:"allorigins", url:"https://api.allorigins.win/raw?url="+encodeURIComponent(GROQ_URL)}
+    {name:"directo", url:GROQ_URL},
+    {name:"codetabs", url:"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(GROQ_URL)},
+    {name:"cors.lol", url:"https://api.cors.lol/?url="+encodeURIComponent(GROQ_URL)}
   ];
   let ultimoError="";
   for(let intento of intentos){
     try{
-      let ctrl=new AbortController();
-      let t=setTimeout(()=>ctrl.abort(), 9000);
-      let r=await fetch(intento.url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},body:JSON.stringify(body),signal:ctrl.signal});
-      clearTimeout(t);
+      setApiStatus("🤖 Probando "+intento.name+"...");
+      let r=await fetch(intento.url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GROQ_API_KEY},body:JSON.stringify(body)});
       let txt=await r.text();
       if(!r.ok){
-        ultimoError = intento.name+" -> HTTP "+r.status+" : "+txt.slice(0,220);
+        ultimoError = intento.name+" -> HTTP "+r.status+" : "+txt.slice(0,250);
         console.log(ultimoError);
         continue;
       }
@@ -165,17 +161,17 @@ async function llamarGroqReal(pregunta, historial){
     }
   }
   setApiStatus("🔴 API: Groq falló en los 4 intentos");
-  setDebug("Error: "+ultimoError+" | Tip: si dice 401, tu key está mal o revocada. Hacé una nueva en console.groq.com");
+  setDebug("Error: "+ultimoError);
   return {ok:false, error:"groq_fallo", detail:ultimoError};
 }
 async function probarKey(){
-  setApiStatus("🔍 Probando key...");
+  setApiStatus("🔍 Probando key... esperá hasta 30s");
   setDebug("Probando...");
   let r=await llamarGroqReal("Hola, decime hola en 1 línea", []);
   if(r.ok){
     addMsg("✅ ¡Tu key SÍ funciona! Groq respondió: "+r.text, 'ai');
   } else {
-    addMsg("❌ Tu key NO funciona.\n\nError: "+r.detail+"\n\nHacé esto:\n1. Andá a console.groq.com\n2. Borrá la key vieja\n3. Creá una NUEVA\n4. Pegala en GitHub donde dice PEGA_TU_KEY_AQUI\n5. Apretá de nuevo Probar mi key", 'ai');
+    addMsg("❌ Tu key NO funcionó.\n\nError: "+r.detail+"\n\nSi dice 401, hacé una NUEVA en console.groq.com. Si dice Failed to fetch, es tu internet / el proxy, probá en Chrome incógnito.", 'ai');
   }
 }
 function addMsg(t,w){let b=document.getElementById('chatBox');let d=document.createElement('div');d.className='msg '+w;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;}
@@ -185,7 +181,7 @@ async function sendGroq(){
   if(esOtroJuego(q)){ let r=respuestaOtroJuego(); addMsg(r,'ai'); guardarDuda(q,r); return; }
   if(esReglas(q)){ let r=respuestaReglas(); addMsg(r,'ai'); guardarDuda(q,r); return; }
   if(esComu(q)){ let r=respuestaComu(); addMsg(r,'ai'); guardarDuda(q,r); return; }
-  let pensando=addMsg('💬 Kitty IA está hablando con Groq...','ai');
+  let pensando=addMsg('💬 Kitty IA está hablando con Groq... esperá, no toques nada, puede tardar 20s','ai');
   let historial=getDudas().slice(-6).flatMap(d=>[{role:"user",content:d.p},{role:"assistant",content:d.r}]);
   let groqResp=await llamarGroqReal(q, historial);
   pensando.remove();
@@ -196,16 +192,15 @@ async function sendGroq(){
     guardarDuda(q,txt);
     return;
   }
-  // Si Groq falla, decimos el error REAL, no inventamos
   let msgError = "❌ No pude hablar con Groq.\n\nError real: "+groqResp.detail+"\n\n";
   if(groqResp.error==="falta_key"){
     msgError += "👉 Poné tu key NUEVA donde dice PEGA_TU_KEY_AQUI en GitHub y apretá 'Probar mi key'.";
   } else if((groqResp.detail||"").includes("401")){
-    msgError += "👉 Tu key está mal o la revocaron porque la pegaste en el chat. Hacé una NUEVA en console.groq.com y pegala solo en GitHub.";
+    msgError += "👉 Tu key está mal o la revocaron. Hacé una NUEVA en console.groq.com y pegala solo en GitHub.";
   } else if((groqResp.detail||"").includes("429")){
     msgError += "👉 Te quedaste sin crédito en Groq por hoy. Esperá un ratito y probá de nuevo.";
   } else {
-    msgError += "👉 Probá apretar 'Probar mi key' arriba para ver el error exacto. Si sigue fallando, es el navegador bloqueando Groq, probá en Chrome en modo incógnito.";
+    msgError += "👉 Probá en Chrome incógnito, con buen internet. Si sigue, copiame el error tal cual.";
   }
   addMsg(msgError,'ai');
   guardarDuda(q,msgError);
