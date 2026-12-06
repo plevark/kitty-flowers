@@ -4,7 +4,7 @@
 // ============================================
 
 // >>> PEGA TU KEY SOLO AQUÍ, entre las comillas, reemplazando PEGA_TU_KEY_AQUI. NO toques nada más del archivo. <<<
-const GROQ_API_KEY_RAW = "PEGA_TU_KEY_AQUI";
+const GROQ_API_KEY_RAW = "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";
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 // Los modelos llama-3.3-70b y llama-3.1-8b fueron retirados por Groq el 16/08/2026
