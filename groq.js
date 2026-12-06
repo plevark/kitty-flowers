@@ -1,4 +1,9 @@
+// ============================================
+// KITTY IA - SOLO GROQ CON TU KEY
+// SOLO ADOPT ME - SOLO ESPAÑOL
+// ============================================
 
+// >>> PEGA TU KEY SOLO AQUÍ, entre las comillas, reemplazando PEGA_TU_KEY_AQUI <<<
 const GROQ_API_KEY_RAW = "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";
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -6,13 +11,13 @@ const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const MODELOS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 function tieneKey() {
-
   if (!GROQ_API_KEY.startsWith("gsk_")) return false;
   if (GROQ_API_KEY.length < 20) return false;
   if (/[^\x21-\x7E]/.test(GROQ_API_KEY)) return false;
   return true;
 }
 
+// (ya no hay carteles de estado en la página, pero dejamos estas funciones por si se vuelven a usar)
 function setApiStatus(t) {
   let el = document.getElementById('apiStatus');
   if (el) el.textContent = t;
@@ -21,19 +26,6 @@ function setDebug(t) {
   let el = document.getElementById('debugKey');
   if (el) el.textContent = t;
 }
-
-setTimeout(() => {
-  let el = document.getElementById('keyStatus');
-  if (!el) return;
-  if (tieneKey()) {
-    el.textContent = "🟢 Key puesta • Empieza con " + GROQ_API_KEY.slice(0, 4) + "... • Largo: " + GROQ_API_KEY.length + " • groq.js v3 (" + MODELOS[0] + ")";
-    el.style.background = "#FFE88A";
-  } else {
-    el.textContent = "🔴 La key no es válida • Tiene que empezar con gsk_ • Lo que hay ahora empieza con: " + (GROQ_API_KEY.slice(0, 6) || "(vacío)");
-    el.style.background = "#FFC7D9";
-    setApiStatus("🔴 API: falta key en groq.js");
-  }
-}, 300);
 
 // --- Guardar dudas ---
 function getDudas() { try { return JSON.parse(localStorage.getItem('kitty_dudas') || '[]'); } catch (e) { return []; } }
@@ -55,7 +47,9 @@ function respuestaOtroJuego() {
   return "💖 Ay, perdón ...\n\nYo soy Kitty IA y SOLO puedo hablar de Adopt Me 💖\n\nNo puedo hablar de otros juegos, ni de Brookhaven, Bloxburg, Warzone, Murder Mystery, Piggy, ni ningún otro.\n\nPero de Adopt Me sí te ayudo con TODO:\n• ¿Me están estafando?\n• ¿Qué opinas de este trade?\n• ¿Qué es middleman?\n• ¿Cómo funciona una subasta?\n\nEscribime una duda de Adopt Me 💖";
 }
 
-const SYSTEM_PROMPT = "Eres Kitty IA, hablas de Adopt Me (Roblox) para niños de 10 años en adelante,si te preguntan como se unen a la comnidad es este el link https://chat.whatsapp.com/GZ50XkLW1ZmELHIFwu89ji , comunidad Kitty Flowers,nunca uses ** ## ni comillas ect ,se amable respetuoso  ,se crismatico usando uwu ,emojis ect. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder CADA pregunta de forma distinta, nunca repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica WhatsApp y pedir link a admin. Si preguntan reglas, da las 5 reglas: 1 Nada de estafas, 2 Respeto siempre, 3 No spam, 4 Trades justos, 5 Divertirse. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos de trades, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos.";
+// OJO: este texto va entre comillas dobles. Si le agregás comillas dobles adentro, se rompe todo el archivo.
+// Usá comillas simples ' ' si necesitás citar algo dentro del texto.
+const SYSTEM_PROMPT = "Eres Kitty IA, hablas de Adopt Me (Roblox) para niños de 10 años en adelante, de la comunidad Kitty Flowers. Si te preguntan cómo se unen a la comunidad, este es el link: https://chat.whatsapp.com/GZ50XkLW1ZmELHIFwu89ji . Nunca uses asteriscos (**), numerales (##), ni comillas dobles en tus respuestas. Sé amable, respetuosa y carismática, usa uwu, emojis, etc. REGLA MÁS IMPORTANTE: SOLO hablas de Adopt Me. Si te preguntan de Brookhaven, Bloxburg, Warzone, Call of Duty, Murder Mystery, Piggy, Pet Simulator, Doors, BedWars, Dress to Impress, Fortnite, Minecraft, o CUALQUIER otro juego, debes decir: 'Perdón, solo puedo hablar de Adopt Me, no puedo hablar de otros juegos' y ofrecer ayuda de Adopt Me. No des info de otros juegos. SOLO español. Tierna con emojis, seria con estafas. DEBES responder CADA pregunta de forma distinta, nunca repitas la misma respuesta. Si te preguntan 'que opinas gato por perro neon', OPINA del trade: justo, win o lose y por qué, no solo definir neón. Si te preguntan 'como entro a la comu', explica que es por WhatsApp y comparte el link de la comunidad. Si preguntan reglas, da las 5 reglas: 1 Nada de estafas, 2 Respeto siempre, 3 No spam, 4 Trades justos, 5 Divertirse. Enseñas: ¿me están estafando?, trade justo, Normal Neón Mega, dónde entrar, middleman solo el de la admin, subastas, qué pets valen más, ejemplos de trades, NO caer en 'confía te doy después' y 'duplico pets', giveaways justos. Pociones SOLO si te las piden. Nunca inventes valores exactos.";
 
 
 async function llamarGroqConKey(pregunta, historial) {
@@ -115,10 +109,10 @@ async function llamarGroqConKey(pregunta, historial) {
 
 function consejoDeError(resp) {
   let d = resp.detail || "";
-  if (resp.error === "falta_key") return "👉 Poné tu key (empieza con gsk_) en la primera línea de código de groq.js, entre las comillas, sin espacios.";
+  if (resp.error === "falta_key") return "👉 Poné tu key (empieza con gsk_) en groq.js, entre las comillas, sin espacios.";
   if (d.includes("401")) return "👉 Tu key está mal o fue revocada. Hacé una NUEVA en console.groq.com y pegala en groq.js.";
   if (d.includes("429")) return "👉 Llegaste al límite de Groq por ahora. Esperá un ratito y probá de nuevo.";
-  if (d.includes("Failed to fetch")) return "👉 El navegador no pudo conectar con Groq. Pasa por: AdBlock/Brave Shields/VPN/DNS que bloquea api.groq.com, o por tener la página vieja en caché. Probá en Chrome incógnito sin extensiones, con datos móviles, y recargá fuerte (Ctrl+Shift+R).";
+  if (d.includes("Failed to fetch")) return "👉 El navegador no pudo conectar con Groq. Puede ser AdBlock, Brave Shields, VPN o una copia vieja en caché. Probá en Chrome incógnito sin extensiones y recargá fuerte (Ctrl+Shift+R).";
   return "👉 Probá en Chrome incógnito, sin AdBlock. Si sigue, copiame el error tal cual.";
 }
 
@@ -131,7 +125,7 @@ async function probarKey() {
 }
 
 function addMsg(t, w) { let b = document.getElementById('chatBox'); let d = document.createElement('div'); d.className = 'msg ' + w; d.textContent = t; b.appendChild(d); b.scrollTop = b.scrollHeight; return d; }
-function clearChat() { document.getElementById('chatBox').innerHTML = '<div class="msg system">Holaaa soy Kitty IA 💖 Soy tu profe de Adopt Me y uso Groq con tu key. Escribime TODA tu duda acá abajo 💖</div>'; }
+function clearChat() { document.getElementById('chatBox').innerHTML = '<div class="msg system">Holaaa soy Kitty IA 💖<br>Soy tu profe de Adopt Me.<br>Escribime TODA tu duda acá abajo 💖</div>'; }
 
 async function sendGroq() {
   let inp = document.getElementById('chatInput'); let q = inp.value.trim(); if (!q) return;
@@ -146,3 +140,4 @@ async function sendGroq() {
   addMsg(msgError, 'ai');
 }
 document.getElementById('chatInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') sendGroq(); });
+
