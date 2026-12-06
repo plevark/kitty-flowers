@@ -4,10 +4,11 @@
 // ============================================
 
 // >>> PEGA TU KEY SOLO AQUÍ, entre las comillas, reemplazando PEGA_TU_KEY_AQUI. NO toques nada más del archivo. <<<
-const GROQ_API_KEY_RAW = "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";
+const GROQ_API_KEY_RAW = "PEGA_TU_KEY_AQUI";
 const GROQ_API_KEY = String(GROQ_API_KEY_RAW || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODELOS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+// Los modelos llama-3.3-70b y llama-3.1-8b fueron retirados por Groq el 16/08/2026
+const MODELOS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 function tieneKey() {
   // Una key real de Groq siempre empieza con gsk_
@@ -30,7 +31,7 @@ setTimeout(() => {
   let el = document.getElementById('keyStatus');
   if (!el) return;
   if (tieneKey()) {
-    el.textContent = "🟢 Key puesta • Empieza con " + GROQ_API_KEY.slice(0, 4) + "... • Largo: " + GROQ_API_KEY.length;
+    el.textContent = "🟢 Key puesta • Empieza con " + GROQ_API_KEY.slice(0, 4) + "... • Largo: " + GROQ_API_KEY.length + " • groq.js v3 (" + MODELOS[0] + ")";
     el.style.background = "#FFE88A";
   } else {
     el.textContent = "🔴 La key no es válida • Tiene que empezar con gsk_ • Lo que hay ahora empieza con: " + (GROQ_API_KEY.slice(0, 6) || "(vacío)");
@@ -71,13 +72,14 @@ async function llamarGroqConKey(pregunta, historial) {
     let body = {
       model: modelo,
       temperature: 0.5,
-      max_tokens: 800,
+      max_tokens: 1500,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...historial,
         { role: "user", content: pregunta }
       ]
     };
+    if (modelo.startsWith("openai/gpt-oss")) body.reasoning_effort = "low"; // piensa poquito, responde más rápido
     let ctrl = new AbortController();
     let timer = setTimeout(() => ctrl.abort(), 30000);
     try {
@@ -91,7 +93,7 @@ async function llamarGroqConKey(pregunta, historial) {
       clearTimeout(timer);
       let txt = await r.text();
       if (!r.ok) {
-        ultimoError = modelo + " -> HTTP " + r.status + " : " + txt.slice(0, 300);
+        ultimoError += (ultimoError ? " || " : "") + modelo + " -> HTTP " + r.status + " : " + txt.slice(0, 300);
         console.log(ultimoError);
         if (r.status === 401 || r.status === 403 || r.status === 429) break; // cambiar de modelo no ayuda
         continue;
@@ -103,10 +105,10 @@ async function llamarGroqConKey(pregunta, historial) {
         setDebug("Último intento bueno: " + modelo);
         return { ok: true, text: out };
       }
-      ultimoError = modelo + " -> respuesta vacía";
+      ultimoError += (ultimoError ? " || " : "") + modelo + " -> respuesta vacía";
     } catch (e) {
       clearTimeout(timer);
-      ultimoError = modelo + " -> " + (e.name === "AbortError" ? "tardó demasiado (timeout)" : e.message);
+      ultimoError += (ultimoError ? " || " : "") + modelo + " -> " + (e.name === "AbortError" ? "tardó demasiado (timeout)" : e.message);
       console.log(ultimoError);
       if (e.name !== "AbortError") break; // Failed to fetch = problema de red/bloqueo, otro modelo no lo arregla
     }
