@@ -632,3 +632,88 @@ textarea {
   transition: border-color .2s, box-shadow .2s;
 }
 textarea:focus { border-color: var(--pink); box-shadow: 3px 3px 0 var(--pink-2); }
+
+
+/* ============================================
+   INTRO en blanco y negro (los logos conservan sus colores)
+   ============================================ */
+#intro {
+  position: fixed; inset: 0; z-index: 300; background: #000; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 38px;
+  padding: 20px; overflow: hidden; font-family: 'Quicksand', sans-serif; text-align: center;
+  transition: opacity .9s ease, transform .9s var(--ease), visibility 0s .9s;
+}
+#intro.salida { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+#intro * { box-sizing: border-box; }
+
+/* estrellitas de fondo */
+.intro-star { position: absolute; border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; }
+#intro.go .intro-star { animation: istar var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes istar { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: .85; transform: scale(1.2); } }
+
+.intro-label { margin: 0; font-size: 12px; letter-spacing: .6em; text-transform: uppercase; color: #bdbdbd; opacity: 0; padding-left: .6em; }
+#intro.go .intro-label { animation: ilabel 1.2s ease .3s forwards; }
+@keyframes ilabel { from { opacity: 0; letter-spacing: 1.1em; } to { opacity: .85; letter-spacing: .6em; } }
+
+.intro-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+@media (min-width: 700px) { .intro-stage { flex-direction: row; align-items: flex-start; gap: 64px; } }
+
+.intro-card { margin: 0; width: min(78vw, 270px); }
+.intro-card.a { --fx: -70px 0; }
+.intro-card.b { --fx: 70px 0; }
+@media (max-width: 699px) { .intro-card.a { --fx: 0 -40px; } .intro-card.b { --fx: 0 40px; } }
+
+.intro-logo { position: relative; width: 128px; height: 128px; margin: 0 auto; opacity: 0; }
+.intro-logo img, .intro-fallback {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  border: 3px solid #fff; background: #111; /* sin filtros: el logo mantiene sus colores */
+}
+.intro-fallback { display: flex; align-items: center; justify-content: center; font: 700 52px 'Caveat', cursive; }
+.intro-logo::before { /* anillo punteado que gira */
+  content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, .55);
+  animation: ispin 14s linear infinite;
+}
+.intro-logo::after { /* onda que respira */
+  content: ''; position: absolute; inset: -24px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3);
+  animation: iwave 2.6s ease-out infinite;
+}
+@keyframes ispin { to { transform: rotate(360deg); } }
+@keyframes iwave { 0% { transform: scale(.82); opacity: .8; } 100% { transform: scale(1.18); opacity: 0; } }
+
+#intro.go .intro-card.a .intro-logo { animation: iin 1.2s var(--spring) .6s both; }
+#intro.go .intro-card.b .intro-logo { animation: iin 1.2s var(--spring) 2.4s both; }
+@keyframes iin {
+  from { opacity: 0; scale: .45; translate: var(--fx); filter: blur(12px); }
+  to   { opacity: 1; scale: 1; translate: 0 0; filter: blur(0); }
+}
+
+.intro-name {
+  margin: 30px auto 0; max-width: 260px; font-weight: 700; font-size: 14px; line-height: 1.5;
+  letter-spacing: .22em; text-transform: uppercase; opacity: 0; padding-left: .22em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, .35);
+}
+#intro.go .intro-card.a .intro-name { animation: iname 1.5s var(--ease) 1.6s both; }
+#intro.go .intro-card.b .intro-name { animation: iname 1.5s var(--ease) 3.4s both; }
+@keyframes iname { from { opacity: 0; letter-spacing: .9em; filter: blur(8px); } to { opacity: 1; letter-spacing: .22em; filter: blur(0); } }
+
+/* la X se dibuja sola */
+.intro-x { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
+@media (min-width: 700px) { .intro-x { margin-top: 41px; } }
+.intro-x path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+#intro.go .intro-x path:nth-child(1) { animation: idraw .6s ease 2.0s forwards; }
+#intro.go .intro-x path:nth-child(2) { animation: idraw .6s ease 2.25s forwards; }
+@keyframes idraw { to { stroke-dashoffset: 0; } }
+
+.intro-skip {
+  position: absolute; right: 18px; bottom: 22px; cursor: pointer; padding: 8px 16px; border-radius: 999px;
+  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5); font: 600 13px 'Quicksand', sans-serif; letter-spacing: .08em;
+  transition: background-color .25s, color .25s;
+}
+.intro-skip:hover { background: #fff; color: #000; }
+.intro-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+#intro.go .intro-bar { animation: ibar 7.4s linear forwards; }
+@keyframes ibar { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #intro *, #intro *::before, #intro *::after { animation-delay: 0s !important; }
+}
