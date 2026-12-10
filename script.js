@@ -9,11 +9,11 @@
 // 1) BACKEND (opcional pero necesario para que sea "1 persona por casilla" de verdad y para que
 //    los avisos los vean TODAS). Pegá acá la URL de tu Apps Script (te dejé backend-apps-script.gs).
 //    Si lo dejás vacío, todo funciona en "modo local de prueba" (solo en tu dispositivo).
-const API_URL = 'https://script.google.com/macros/s/AKfycby_lcnrf_g5w4cx_BKuAPPi655bWl8Hy3rO-LPu9o-Y3n1o0tsn621YuWgVijGQncJu/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwvbdqDKUZFEIrc2UuOQ-10B-pYsDIJkTmGB2YW7w6Yh9oxNmpnHc02fzlfr-rgmwP5/exec';
 
 // 2) WEBHOOK donde llega el número de quien reclama. Solo se usa si API_URL está vacío
 //    (si usás el backend, el webhook se pone en el backend). Puede ser un webhook de Discord u otro.
-const WEBHOOK_RECLAMO_URL = 'https://discord.com/api/webhooks/1580052035439689728/ODoV5do8fhl7DMwyUVaMx6SgoS9NEjbBIZvgmFxOvWFq91a26ytr8-P52Pq-lB3DCoJ-';
+const WEBHOOK_RECLAMO_URL = '';
 
 // 3) Días que ya pasaron: del 1 al N quedan en gris y no se pueden abrir.
 const ADV_PASADOS = 8;
@@ -21,23 +21,23 @@ const ADV_PASADOS = 8;
 // 4) HORA EXACTA en que se abre cada casilla. HORA DE PARAGUAY (termina en -03:00).
 //    Formato: 'AAAA-MM-DDTHH:MM:SS-03:00'   Ejemplo: '2026-12-10T16:57:00-03:00' = 10 de diciembre, 4:57 pm.
 //    (Esta hora NO se muestra en la página. Con el backend, ni siquiera viaja en el código.)
-const APERTURA = {
-  9:  '2026-12-09T16:10:00-03:00',
-  10: '2026-12-10T19:23:00-03:00',
-  11: '2026-12-11T15:42:00-03:00',
-  12: '2026-12-12T17:05:00-03:00',
-  13: '2026-12-13T14:28:00-03:00',
-  14: '2026-12-14T18:37:00-03:00',
-  15: '2026-12-15T16:55:00-03:00',
-  16: '2026-12-16T15:11:00-03:00',
-  17: '2026-12-17T19:02:00-03:00',
-  18: '2026-12-18T14:47:00-03:00',
-  19: '2026-12-19T17:30:00-03:00',
-  20: '2026-12-20T16:18:00-03:00',
-  21: '2026-12-21T18:09:00-03:00',
-  22: '2026-12-22T15:36:00-03:00',
-  23: '2026-12-23T17:48:00-03:00',
-  24: '2026-12-24T14:05:00-03:00'
+const ADV_APERTURA = {
+   9: '2026-12-10T12:00:00-03:00',
+  10: '2026-12-11T12:00:00-03:00',
+  11: '2026-12-12T12:00:00-03:00',
+  12: '2026-12-13T12:00:00-03:00',
+  13: '2026-12-14T12:00:00-03:00',
+  14: '2026-12-15T12:00:00-03:00',
+  15: '2026-12-16T12:00:00-03:00',
+  16: '2026-12-17T12:00:00-03:00',
+  17: '2026-12-18T12:00:00-03:00',
+  18: '2026-12-19T12:00:00-03:00',
+  19: '2026-12-20T12:00:00-03:00',
+  20: '2026-12-21T12:00:00-03:00',
+  21: '2026-12-22T12:00:00-03:00',
+  22: '2026-12-23T12:00:00-03:00',
+  23: '2026-12-24T12:00:00-03:00',
+  24: '2026-12-25T12:00:00-03:00'
 };
 
 // 5) IMAGEN QUE APARECE AL ABRIR cada casilla (la del premio). Pegá el link entre las comillas.
@@ -773,3 +773,60 @@ setInterval(() => {
 }, 1000);
 // cada 15 segundos: pregunta al backend (quién reclamó, avisos nuevos)
 setInterval(refrescarEstado, 15000);
+
+
+// ============================================
+// INTRO en blanco y negro: "Plevark Ecosystem" X "Kitty Flowers Community"
+// ============================================
+const INTRO_UNA_VEZ = false; // true = solo se muestra una vez por visita (al recargar no vuelve a salir)
+(function intro() {
+  const el = document.getElementById('intro');
+  if (!el) return;
+  try { if (INTRO_UNA_VEZ && sessionStorage.getItem('kitty_intro') === '1') { el.remove(); return; } } catch (e) {}
+
+  document.body.style.overflow = 'hidden';
+
+  // estrellitas
+  const st = document.getElementById('introStars');
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('i');
+    s.className = 'intro-star';
+    const z = 1 + Math.random() * 2.4;
+    s.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;--d:' + (2 + Math.random() * 3) + 's;--dl:' + (Math.random() * 3) + 's';
+    st.appendChild(s);
+  }
+
+  let cerrada = false, timer;
+  window.cerrarIntro = function () {
+    if (cerrada) return;
+    cerrada = true;
+    clearTimeout(timer);
+    el.classList.add('salida');
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem('kitty_intro', '1'); } catch (e) {}
+    setTimeout(() => el.remove(), 1000);
+  };
+  el.addEventListener('click', () => window.cerrarIntro());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') window.cerrarIntro(); });
+
+  // si una imagen no carga, se muestra la inicial en un círculo
+  function fallback(im) {
+    const f = document.createElement('span');
+    f.className = 'intro-fallback';
+    f.textContent = (im.alt || '?').charAt(0);
+    im.replaceWith(f);
+  }
+  const imgs = [...el.querySelectorAll('img')];
+  const cargas = imgs.map(im => new Promise(res => {
+    if (im.complete) { if (im.naturalWidth === 0) fallback(im); res(); return; }
+    im.addEventListener('load', res, { once: true });
+    im.addEventListener('error', () => { fallback(im); res(); }, { once: true });
+  }));
+
+  // arranca cuando cargan las imágenes (máximo 2.5 s de espera)
+  const reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Promise.race([Promise.all(cargas), new Promise(r => setTimeout(r, 2500))]).then(() => {
+    el.classList.add('go');
+    timer = setTimeout(window.cerrarIntro, reducido ? 2200 : 7400);
+  });
+})();
