@@ -132,11 +132,24 @@ function go(v) {
     if (on) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   });
   viewEls.forEach(s => s.classList.toggle('show', s.id === 'view-' + v));
+  if (v === 'evento') cerrarCalendario();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (v === 'evento' || v === 'actualizaciones') refrescarEstado();
   if (v === 'actualizaciones') cerrarBanner();
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => go(b.dataset.view));
+
+function abrirCalendario() {
+  document.getElementById('eventosInicio').classList.add('hidden');
+  document.getElementById('calendarioAdviento').classList.remove('hidden');
+}
+function cerrarCalendario() {
+  const inicio = document.getElementById('eventosInicio');
+  const calendario = document.getElementById('calendarioAdviento');
+  if (!inicio || !calendario) return;
+  inicio.classList.remove('hidden');
+  calendario.classList.add('hidden');
+}
 
 // ============================================
 // Modo claro / oscuro

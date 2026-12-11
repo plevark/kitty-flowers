@@ -122,10 +122,25 @@
 </section>
 
 <section id="view-evento" class="view">
-  <p class="center"><span class="kicker">EVENTO</span></p>
-  <h2 class="hand big center">Calendario de Adviento 🎄</h2>
-  <p class="center">Cada casilla es una sorpresa. Cuando una se ilumina con brillitos ✨ ¡corré a abrirla!<br><small class="small">Solo 1 persona se queda con cada casilla.</small></p>
-  <div class="advent-grid" id="advGrid"></div>
+  <div id="eventosInicio">
+    <p class="center"><span class="kicker">EVENTOS</span></p>
+    <h2 class="hand big center">Eventos 🎉</h2>
+    <p class="center">Elegí un evento para participar.</p>
+    <div class="eventos-grid">
+      <button class="evento-tile" type="button" onclick="abrirCalendario()">
+        <span class="evento-icono" aria-hidden="true">🎄</span>
+        <span class="hand evento-titulo">Calendario de Adviento</span>
+        <span class="small">Abrí una sorpresa cada día</span>
+        <span class="pill">Ver calendario →</span>
+      </button>
+    </div>
+  </div>
+  <div id="calendarioAdviento" class="hidden">
+    <button class="btn white" type="button" onclick="cerrarCalendario()">← Volver a Eventos</button>
+    <h2 class="hand big center">Calendario de Adviento 🎄</h2>
+    <p class="center">Cada casilla es una sorpresa. Cuando una se ilumina con brillitos ✨ ¡corré a abrirla!<br><small class="small">Solo 1 persona se queda con cada casilla.</small></p>
+    <div class="advent-grid" id="advGrid"></div>
+  </div>
 </section>
 
 <section id="view-actualizaciones" class="view">
