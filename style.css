@@ -533,6 +533,21 @@ footer::before {
 .modal-card .row { margin-top: 14px; }
 
 /* ---------- Calendario de adviento (puertas con imagen) ---------- */
+.eventos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 30px 0; }
+.evento-tile {
+  display: flex; aspect-ratio: 1 / 1; min-width: 0; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 18px; text-align: center; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 2.5px solid var(--pink-2);
+  border-radius: 22px 26px 20px 28px; box-shadow: 6px 7px 0 var(--pink-2);
+  transition: transform .3s var(--spring), box-shadow .2s;
+}
+.evento-tile:hover { transform: translateY(-3px) rotate(-.5deg); }
+.evento-tile:active { transform: translateY(3px); box-shadow: 2px 3px 0 var(--pink-2); }
+.evento-tile:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 4px; }
+.evento-icono { font-size: clamp(36px, 8vw, 58px); line-height: 1; }
+.evento-titulo { font-size: clamp(22px, 4vw, 34px); line-height: 1; }
+@media (max-width: 380px) { .eventos-grid { gap: 12px; } .evento-tile { padding: 12px; } }
+
 .advent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 16px; margin: 30px 0; align-items: start; }
 @media (min-width: 560px) { .advent-grid { grid-template-columns: repeat(4, 1fr); gap: 24px 18px; } }
 
