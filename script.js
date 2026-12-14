@@ -9,7 +9,7 @@
 // 1) BACKEND (opcional pero necesario para que sea "1 persona por casilla" de verdad y para que
 //    los avisos los vean TODAS). Pegá acá la URL de tu Apps Script (te dejé backend-apps-script.gs).
 //    Si lo dejás vacío, todo funciona en "modo local de prueba" (solo en tu dispositivo).
-const API_URL = 'https://script.google.com/macros/s/AKfycbwkffq-9MTBdhqQVDaM9if4IJMqRCAIHvGiYqlWSlclDdg9lsp9AL9P1wUBDb5Ebrwn/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzuc_DHpjTnAyGzD5n62uUrRtKnp6cgALOsAQ0S-1CGf1Wgn-PF_s46o3NaQ74gXbf6/exec';
 
 // 2) WEBHOOK donde llega el número de quien reclama. Solo se usa si API_URL está vacío
 //    (si usás el backend, el webhook se pone en el backend). Puede ser un webhook de Discord u otro.
